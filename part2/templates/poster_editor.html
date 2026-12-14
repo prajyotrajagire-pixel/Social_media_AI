@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Poster Editor</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#f5f1ff;
+    color:#30204f;
+    font-family:Arial,sans-serif
+}
+
+header{
+    background:#38205d;
+    color:#fff;
+    padding:17px 24px;
+    display:flex;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap
+}
+
+header a{
+    color:#fff;
+    text-decoration:none
+}
+
+.layout{
+    display:grid;
+    grid-template-columns:330px minmax(0,1fr);
+    gap:20px;
+    padding:20px
+}
+
+.panel,.preview{
+    background:#fff;
+    border-radius:16px;
+    padding:18px;
+    box-shadow:0 5px 20px #39205d12
+}
+
+.panel{
+    height:calc(100vh - 100px);
+    overflow:auto
+}
+
+h3{
+    color:#56347d;
+    margin:5px 0 12px
+}
+
+label{
+    display:block;
+    font-size:13px;
+    font-weight:700;
+    margin-top:12px
+}
+
+input,select,textarea{
+    font:inherit;
+    width:100%;
+    padding:9px;
+    margin-top:5px;
+    border:1px solid #ddd2f5;
+    border-radius:8px
+}
+
+input[type=color]{
+    width:60px;
+    height:38px;
+    padding:2px
+}
+
+input[type=range]{
+    padding:0
+}
+
+button{
+    border:0;
+    border-radius:8px;
+    padding:10px 12px;
+    margin:5px 3px 0 0;
+    background:#eee6ff;
+    color:#492879;
+    font-weight:700;
+    cursor:pointer
+}
+
+button.primary{
+    background:#7045bd;
+    color:white
+}
+
+button.danger{
+    background:#ffe4e8;
+    color:#a52b48
+}
+
+.row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px
+}
+
+.row button{
+    flex:1
+}
+
+.note{
+    font-size:12px;
+    line-height:1.5;
+    color:#796a91
+}
+
+.layer{
+    padding:8px;
+    background:#f3edff;
+    border-radius:8px;
+    margin-top:6px;
+    display:flex;
+    align-items:center;
+    gap:6px
+}
+
+.layer span{
+    flex:1;
+    overflow-wrap:anywhere;
+    font-size:12px
+}
+
+.preview{
+    background:#e9e1f7;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    min-height:80vh
+}
+
+canvas{
+    width:min(100%,650px);
+    height:auto;
+    background:white;
+    box-shadow:0 8px 30px #0002
+}
+
+#status{
+    font-size:12px;
+    overflow-wrap:anywhere
+}
+
+hr{
+    border:0;
+    border-top:1px solid #eee6fa;
+    margin:17px 0
+}
+
+@media(max-width:850px){
+    .layout{
+        grid-template-columns:1fr;
+        padding:10px
+    }
+
+    .panel{
+        height:auto;
+        max-height:none
+    }
+
+    .preview{
+        min-height:0;
+        padding:8px
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="{{ url_for('home') }}">← Back to Dashboard</a>
+    <strong>🎨 Birthday Poster Studio</strong>
+</header>
+
+<div class="layout">
+
+<aside class="panel">
+
+<h3>📝 Text layers</h3>
+
+<label>Selected text</label>
+
+<textarea id="textInput" rows="3"
+placeholder="Select a text layer or add new text"></textarea>
+
+<div class="row">
+    <button class="primary" id="addTextBtn">+ Add text</button>
+    <button class="danger" id="deleteTextBtn">Delete selected</button>
+</div>
+
+<div id="layers"></div>
+
+<label>Font family</label>
+
+<select id="fontFamily">
+    <option>Arial</option>
+    <option>Georgia</option>
+    <option>Verdana</option>
+    <option>Tahoma</option>
+    <option>Trebuchet MS</option>
+    <option>Courier New</option>
+    <option>Segoe UI Emoji</option>
+</select>
+
+<label>Font size <span id="sizeValue"></span></label>
+
+<input type="range" id="fontSize"
+min="12" max="110" value="40">
+
+<label>Text colour</label>
+
+<input type="color" id="textColor" value="#7138a8">
+
+<label>Alignment</label>
+
+<select id="alignment">
+    <option value="center">Center</option>
+    <option value="left">Left</option>
+    <option value="right">Right</option>
+</select>
+
+<label>Line spacing</label>
+
+<input type="range" id="lineSpacing"
+min="0.8" max="2.5" step="0.1" value="1.2">
+
+<label>Letter spacing</label>
+
+<input type="range" id="letterSpacing"
+min="0" max="10" step="0.5" value="0">
+
+<label>Rotation</label>
+
+<input type="range" id="textRotation"
+min="-180" max="180" value="0">
+
+<label>Position X</label>
+
+<input type="range" id="textX"
+min="0" max="1080" value="540">
+
+<label>Position Y</label>
+
+<input type="range" id="textY"
+min="0" max="1350" value="500">
+
+<div class="row">
+    <button id="boldBtn">Bold</button>
+    <button id="italicBtn">Italic</button>
+    <button id="shadowBtn">Shadow</button>
+    <button id="outlineBtn">Outline</button>
+</div>
+
+<hr>
+
+<h3>📸 Photograph</h3>
+
+<label>Replace photograph</label>
+
+<input type="file" id="photoInput" accept="image/*">
+
+<label>Photo zoom</label>
+
+<input type="range" id="photoZoom"
+min="0.5" max="2.5" step="0.05" value="1">
+
+<label>Photo position X</label>
+
+<input type="range" id="photoX"
+min="0" max="1080" value="540">
+
+<label>Photo position Y</label>
+
+<input type="range" id="photoY"
+min="0" max="1350" value="545">
+
+<label>Photo rotation</label>
+
+<input type="range" id="photoRotation"
+min="-180" max="180" value="0">
+
+<div class="row">
+    <button id="rotateLeft">↶ Rotate 90°</button>
+    <button id="rotateRight">↷ Rotate 90°</button>
+    <button id="flipPhoto">↔ Flip</button>
+</div>
+
+<hr>
+
+<h3>🎨 Background</h3>
+
+<label>Background top colour</label>
+
+<input type="color" id="bgTop" value="#efe1ff">
+
+<label>Background bottom colour</label>
+
+<input type="color" id="bgBottom" value="#ffe1ef">
+
+<hr>
+
+<h3>↩ History</h3>
+
+<div class="row">
+    <button id="undoBtn">Undo</button>
+    <button id="redoBtn">Redo</button>
+    <button class="danger" id="resetBtn">Reset</button>
+</div>
+
+<hr>
+
+<button class="primary"
+style="width:100%"
+id="downloadBtn">
+    ⬇ Download poster
+</button>
+
+<button class="primary"
+style="width:100%"
+id="saveBtn">
+    💾 Save poster
+</button>
+
+<p id="status" class="note"></p>
+
+<p class="note">
+    Tip: Select a text layer to edit it.
+    Drag text or the photo directly on the poster to reposition it.
+</p>
+
+</aside>
+
+<main class="preview">
+
+    <canvas id="poster"
+    width="1080"
+    height="1350"></canvas>
+
+</main>
+
+</div>
+
+<script>
+
+const canvas=document.getElementById("poster");
+const ctx=canvas.getContext("2d");
+
+const personName={{ name|tojson }};
+const personId={{ person_id|tojson }};
+const photoURL={{ photo_url|tojson }};
+const originalPosterURL={{ original_poster_url|tojson }};
+
+const compositionURL=originalPosterURL
+    ? originalPosterURL.replace(
+        /\.(png|jpe?g)(\?.*)?$/i,
+        ".json"
+    )
+    : "";
+
+const defaultComposition={
+    version:1,
+    width:1080,
+    height:1350,
+
+    background:{
+        type:"gradient",
+        top:"#efe1ff",
+        bottom:"#ffe1ef"
+    },
+
+    photo:{
+        x:140,
+        y:220,
+        width:800,
+        height:650,
+        radius:35,
+        border:"#ffffff",
+        border_width:12,
+        rotation:0,
+        zoom:1,
+        flip:false
+    },
+
+    divider:{
+        x:300,
+        y:1000,
+        width:480,
+        height:7,
+        radius:5,
+        color:"#d59acd"
+    },
+
+    texts:[
+        {
+            id:"birthday_heading",
+            text:"🎉 HAPPY BIRTHDAY 🎂",
+            x:540,
+            y:59,
+            font_size:48,
+            font_family:"Segoe UI Emoji",
+            color:"#7138a8",
+            align:"center",
+            bold:true,
+            italic:false,
+            rotation:0,
+            line_spacing:1.15,
+            letter_spacing:0,
+            max_width:1000
+        },
+
+        {
+            id:"birthday_subheading",
+            text:"A SPECIAL DAY FOR YOU!",
+            x:540,
+            y:144,
+            font_size:38,
+            font_family:"Arial",
+            color:"#70419a",
+            align:"center",
+            bold:false,
+            italic:false,
+            rotation:0,
+            line_spacing:1.15,
+            letter_spacing:0,
+            max_width:1000
+        },
+
+        {
+            id:"person_name",
+            text:personName||"Special Person",
+            x:540,
+            y:947,
+            font_size:64,
+            font_family:"Arial",
+            color:"#7138a8",
+            align:"center",
+            bold:false,
+            italic:false,
+            rotation:0,
+            line_spacing:1.15,
+            letter_spacing:0,
+            max_width:980
+        },
+
+        {
+            id:"birthday_wish",
+            text:"Wishing you happiness, success and beautiful memories!",
+            x:540,
+            y:1120,
+            font_size:35,
+            font_family:"Segoe UI Emoji",
+            color:"#49345d",
+            align:"center",
+            bold:false,
+            italic:false,
+            rotation:0,
+            line_spacing:1.35,
+            letter_spacing:0,
+            max_width:900
+        },
+
+        {
+            id:"footer",
+            text:"💖 Made with love 💖",
+            x:540,
+            y:1285,
+            font_size:30,
+            font_family:"Segoe UI Emoji",
+            color:"#a33c87",
+            align:"center",
+            bold:false,
+            italic:false,
+            rotation:0,
+            line_spacing:1.15,
+            letter_spacing:0,
+            max_width:700
+        }
+    ]
+};
+
+let model=JSON.parse(JSON.stringify(defaultComposition));
+
+let selectedId=null;
+
+let photoImage=new Image();
+let photoLoaded=false;
+let photoDataURL=null;
+let photoSourceURL=photoURL||"";
+
+let history=[];
+let historyIndex=-1;
+
+let dragState=null;
+let originalModel=null;
+
+const $=id=>document.getElementById(id);
+
+const clone=obj=>JSON.parse(JSON.stringify(obj));
+
+const selectedText=()=>
+    model.texts.find(t=>t.id===selectedId)||null;
+
+
+function setStatus(message){
+    $("status").textContent=message||"";
+}
+
+
+// ========================================
+// LOAD PHOTOGRAPH
+// ========================================
+
+function loadPhoto(src){
+
+    return new Promise((resolve)=>{
+
+        if(!src){
+            photoLoaded=false;
+            resolve(false);
+            return;
+        }
+
+        const img=new Image();
+
+        img.onload=()=>{
+            photoImage=img;
+            photoLoaded=true;
+            draw();
+            resolve(true);
+        };
+
+        img.onerror=()=>{
+            photoLoaded=false;
+            resolve(false);
+        };
+
+        img.src=src;
+    });
+}
+
+
+// ========================================
+// LOAD SAVED COMPOSITION
+// ========================================
+
+async function loadComposition(){
+
+    try{
+
+        if(!compositionURL){
+            throw new Error("Composition URL is missing.");
+        }
+
+        const response=await fetch(
+            compositionURL,
+            {cache:"no-store"}
+        );
+
+        if(!response.ok){
+            throw new Error("Composition file not found.");
+        }
+
+        const data=await response.json();
+
+        model=Object.assign(
+            clone(defaultComposition),
+            data
+        );
+
+        model.background=Object.assign(
+            {},
+            defaultComposition.background,
+            data.background||{}
+        );
+
+        model.photo=Object.assign(
+            {},
+            defaultComposition.photo,
+            data.photo||{}
+        );
+
+        model.texts=Array.isArray(data.texts)
+            ? data.texts
+            : clone(defaultComposition.texts);
+
+        if(!model.divider){
+            model.divider=clone(defaultComposition.divider);
+        }
+
+        originalModel=clone(model);
+
+        // Restore a replacement photograph if one was saved.
+        photoSourceURL=data.photo_data_url||photoURL||"";
+
+        if(photoSourceURL){
+            await loadPhoto(photoSourceURL);
+        }
+
+        selectedId=model.texts[0]?.id||null;
+
+        syncControls();
+        draw();
+        pushHistory();
+
+        setStatus("Saved poster design loaded successfully.");
+
+    }catch(error){
+
+        model=clone(defaultComposition);
+
+        originalModel=clone(model);
+
+        photoSourceURL=photoURL||"";
+
+        if(photoSourceURL){
+            await loadPhoto(photoSourceURL);
+        }
+
+        selectedId=model.texts[0]?.id||null;
+
+        syncControls();
+        draw();
+        pushHistory();
+
+        setStatus(
+            "No saved editing layout was found. Showing the standard layout."
+        );
+    }
+}
+
+
+// ========================================
+// BACKGROUND
+// ========================================
+
+function drawBackground(){
+
+    const g=ctx.createLinearGradient(
+        0,0,1080,1350
+    );
+
+    g.addColorStop(
+        0,
+        model.background.top||"#efe1ff"
+    );
+
+    g.addColorStop(
+        1,
+        model.background.bottom||"#ffe1ef"
+    );
+
+    ctx.fillStyle=g;
+
+    ctx.fillRect(0,0,1080,1350);
+}
+
+
+function roundedRectPath(x,y,w,h,r){
+
+    ctx.beginPath();
+
+    ctx.moveTo(x+r,y);
+
+    ctx.lineTo(x+w-r,y);
+
+    ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+
+    ctx.lineTo(x+w,y+h-r);
+
+    ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+
+    ctx.lineTo(x+r,y+h);
+
+    ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+
+    ctx.lineTo(x,y+r);
+
+    ctx.quadraticCurveTo(x,y,x+r,y);
+
+    ctx.closePath();
+}
+
+
+// ========================================
+// DRAW PHOTO
+// ========================================
+
+function drawPhoto(){
+
+    const p=model.photo;
+
+    if(!p)return;
+
+    ctx.save();
+
+    ctx.translate(
+        Number(p.x)+Number(p.width)/2,
+        Number(p.y)+Number(p.height)/2
+    );
+
+    ctx.rotate(
+        (Number(p.rotation)||0)*Math.PI/180
+    );
+
+    const zoom=Number(p.zoom)||1;
+
+    ctx.scale(
+        p.flip?-zoom:zoom,
+        zoom
+    );
+
+    const w=Number(p.width);
+    const h=Number(p.height);
+
+    ctx.beginPath();
+
+    roundedRectPath(
+        -w/2,
+        -h/2,
+        w,
+        h,
+        Number(p.radius)||0
+    );
+
+    ctx.clip();
+
+    if(photoLoaded){
+
+        ctx.drawImage(
+            photoImage,
+            -w/2,
+            -h/2,
+            w,
+            h
+        );
+
+    }else{
+
+        ctx.fillStyle="#e4d3f5";
+
+        ctx.fillRect(-w/2,-h/2,w,h);
+
+        ctx.fillStyle="#70419a";
+
+        ctx.font="36px Arial";
+
+        ctx.textAlign="center";
+
+        ctx.fillText(
+            "Birthday photograph",
+            0,
+            0
+        );
+    }
+
+    ctx.restore();
+
+    // Photograph border moves and rotates with the photo.
+
+    ctx.save();
+
+    ctx.translate(
+        Number(p.x)+Number(p.width)/2,
+        Number(p.y)+Number(p.height)/2
+    );
+
+    ctx.rotate(
+        (Number(p.rotation)||0)*Math.PI/180
+    );
+
+    ctx.strokeStyle=p.border||"#fff";
+
+    ctx.lineWidth=Number(p.border_width)||0;
+
+    roundedRectPath(
+        -Number(p.width)/2,
+        -Number(p.height)/2,
+        Number(p.width),
+        Number(p.height),
+        Number(p.radius)||0
+    );
+
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+
+// ========================================
+// TEXT WRAPPING
+// ========================================
+
+function wrapCanvasText(text,font,maxWidth){
+
+    ctx.font=font;
+
+    const lines=[];
+
+    String(text||"").split("\n").forEach(paragraph=>{
+
+        const words=paragraph.split(/\s+/);
+
+        let line="";
+
+        words.forEach(word=>{
+
+            const candidate=line
+                ? line+" "+word
+                : word;
+
+            if(
+                line &&
+                ctx.measureText(candidate).width>maxWidth
+            ){
+
+                lines.push(line);
+
+                line=word;
+
+            }else{
+
+                line=candidate;
+            }
+        });
+
+        lines.push(line);
+    });
+
+    return lines;
+}
+
+
+// ========================================
+// DRAW TEXT
+// ========================================
+
+function drawOneText(t){
+
+    const size=Number(t.font_size)||36;
+
+    const family=t.font_family||"Arial";
+
+    const font=
+        `${t.italic?"italic ":""}`+
+        `${t.bold?"bold ":""}`+
+        `${size}px "${family}"`;
+
+    const maxWidth=Number(t.max_width)||900;
+
+    const lines=wrapCanvasText(
+        t.text,
+        font,
+        maxWidth
+    );
+
+    const lineHeight=
+        size*(Number(t.line_spacing)||1.2);
+
+    ctx.save();
+
+    ctx.translate(
+        Number(t.x),
+        Number(t.y)
+    );
+
+    ctx.rotate(
+        (Number(t.rotation)||0)*Math.PI/180
+    );
+
+    ctx.font=font;
+
+    ctx.textBaseline="middle";
+
+    ctx.textAlign=t.align||"center";
+
+    ctx.fillStyle=t.color||"#ffffff";
+
+    if(t.shadow){
+
+        ctx.shadowColor="rgba(0,0,0,.45)";
+        ctx.shadowBlur=8;
+        ctx.shadowOffsetX=2;
+        ctx.shadowOffsetY=3;
+    }
+
+    const start=-(
+        (lines.length-1)*lineHeight
+    )/2;
+
+    lines.forEach((line,i)=>{
+
+        const y=start+i*lineHeight;
+
+        if(t.outline){
+
+            ctx.lineWidth=Math.max(2,size/18);
+
+            ctx.strokeStyle=t.outline_color||"#3b205a";
+
+            ctx.strokeText(line,0,y);
+        }
+
+        if(Number(t.letter_spacing)>0){
+
+            const chars=Array.from(line);
+
+            const widths=chars.map(
+                c=>ctx.measureText(c).width
+            );
+
+            const total=
+                widths.reduce((a,b)=>a+b,0)+
+                (chars.length-1)*Number(t.letter_spacing);
+
+            let x=0;
+
+            if((t.align||"center")==="center"){
+                x=-total/2;
+            }else if(t.align==="right"){
+                x=-total;
+            }
+
+            chars.forEach((c,i)=>{
+
+                ctx.fillText(c,x,y);
+
+                x+=widths[i]+Number(t.letter_spacing);
+            });
+
+        }else{
+
+            ctx.fillText(line,0,y);
+        }
+    });
+
+    ctx.restore();
+}
+
+
+// ========================================
+// MAIN DRAW FUNCTION
+// ========================================
+
+function draw(showSelection=true){
+
+    ctx.clearRect(0,0,1080,1350);
+
+    drawBackground();
+
+    if(model.divider){
+
+        const d=model.divider;
+
+        ctx.fillStyle=d.color||"#d59acd";
+
+        roundedRectPath(
+            d.x,
+            d.y,
+            d.width,
+            d.height,
+            d.radius||0
+        );
+
+        ctx.fill();
+    }
+
+    drawPhoto();
+
+    model.texts.forEach(drawOneText);
+
+    // Selection outline is only for editor preview.
+    // It will not appear in saved or downloaded images.
+
+    if(showSelection){
+
+        const t=selectedText();
+
+        if(t){
+
+            ctx.save();
+
+            ctx.translate(
+                Number(t.x),
+                Number(t.y)
+            );
+
+            ctx.rotate(
+                (Number(t.rotation)||0)*Math.PI/180
+            );
+
+            ctx.strokeStyle="#7045bd";
+
+            ctx.lineWidth=2;
+
+            ctx.setLineDash([8,6]);
+
+            ctx.strokeRect(
+                -Number(t.max_width||500)/2,
+                -Number(t.font_size||36)*1.2,
+                Number(t.max_width||500),
+                Number(t.font_size||36)*2
+            );
+
+            ctx.restore();
+        }
+    }
+}
+
+
+// ========================================
+// HISTORY
+// ========================================
+
+function pushHistory(){
+
+    const state=JSON.stringify(model);
+
+    if(history[historyIndex]===state)return;
+
+    history=history.slice(0,historyIndex+1);
+
+    history.push(state);
+
+    historyIndex=history.length-1;
+
+    if(history.length>50){
+
+        history.shift();
+
+        historyIndex--;
+    }
+}
+
+
+function restoreState(state){
+
+    model=JSON.parse(state);
+
+    syncControls();
+
+    renderLayers();
+
+    draw();
+}
+
+
+function undo(){
+
+    if(historyIndex>0){
+
+        historyIndex--;
+
+        restoreState(history[historyIndex]);
+    }
+}
+
+
+function redo(){
+
+    if(historyIndex<history.length-1){
+
+        historyIndex++;
+
+        restoreState(history[historyIndex]);
+    }
+}
+
+
+// ========================================
+// TEXT LAYERS
+// ========================================
+
+function renderLayers(){
+
+    const holder=$("layers");
+
+    holder.innerHTML="";
+
+    model.texts.forEach(t=>{
+
+        const row=document.createElement("div");
+
+        row.className="layer";
+
+        const label=document.createElement("span");
+
+        label.textContent=t.text.slice(0,35)||"(empty text)";
+
+        const btn=document.createElement("button");
+
+        btn.textContent="Select";
+
+        btn.onclick=()=>{
+
+            selectedId=t.id;
+
+            syncControls();
+
+            renderLayers();
+
+            draw();
+        };
+
+        row.append(label,btn);
+
+        holder.appendChild(row);
+    });
+}
+
+
+function syncControls(){
+
+    const t=selectedText();
+
+    if(t){
+
+        $("textInput").value=t.text||"";
+
+        $("fontFamily").value=t.font_family||"Arial";
+
+        $("fontSize").value=t.font_size||36;
+
+        $("sizeValue").textContent=t.font_size||36;
+
+        $("textColor").value=t.color||"#ffffff";
+
+        $("alignment").value=t.align||"center";
+
+        $("lineSpacing").value=t.line_spacing||1.2;
+
+        $("letterSpacing").value=t.letter_spacing||0;
+
+        $("textRotation").value=t.rotation||0;
+
+        $("textX").value=t.x;
+
+        $("textY").value=t.y;
+
+        $("boldBtn").style.background=
+            t.bold?"#d9c7ff":"";
+
+        $("italicBtn").style.background=
+            t.italic?"#d9c7ff":"";
+
+        $("shadowBtn").style.background=
+            t.shadow?"#d9c7ff":"";
+
+        $("outlineBtn").style.background=
+            t.outline?"#d9c7ff":"";
+    }
+
+    const p=model.photo;
+
+    $("photoZoom").value=p.zoom||1;
+
+    $("photoX").value=
+        Number(p.x)+Number(p.width)/2;
+
+    $("photoY").value=
+        Number(p.y)+Number(p.height)/2;
+
+    $("photoRotation").value=p.rotation||0;
+
+    $("bgTop").value=model.background.top||"#efe1ff";
+
+    $("bgBottom").value=model.background.bottom||"#ffe1ef";
+
+    renderLayers();
+}
+
+
+// ========================================
+// UPDATE TEXT
+// ========================================
+
+function updateTextFromControls(){
+
+    const t=selectedText();
+
+    if(!t)return;
+
+    t.text=$("textInput").value;
+
+    t.font_family=$("fontFamily").value;
+
+    t.font_size=Number($("fontSize").value);
+
+    $("sizeValue").textContent=t.font_size;
+
+    t.color=$("textColor").value;
+
+    t.align=$("alignment").value;
+
+    t.line_spacing=Number($("lineSpacing").value);
+
+    t.letter_spacing=Number($("letterSpacing").value);
+
+    t.rotation=Number($("textRotation").value);
+
+    t.x=Number($("textX").value);
+
+    t.y=Number($("textY").value);
+
+    draw();
+
+    renderLayers();
+}
+
+
+[
+    "textInput",
+    "fontFamily",
+    "fontSize",
+    "textColor",
+    "alignment",
+    "lineSpacing",
+    "letterSpacing",
+    "textRotation",
+    "textX",
+    "textY"
+].forEach(id=>{
+
+    $(id).addEventListener(
+        "input",
+        updateTextFromControls
+    );
+
+    $(id).addEventListener(
+        "change",
+        ()=>{
+            updateTextFromControls();
+            pushHistory();
+        }
+    );
+});
+
+
+// ========================================
+// TEXT STYLE BUTTONS
+// ========================================
+
+function toggleTextFlag(flag){
+
+    const t=selectedText();
+
+    if(!t)return;
+
+    t[flag]=!t[flag];
+
+    syncControls();
+
+    draw();
+
+    pushHistory();
+}
+
+$("boldBtn").onclick=()=>toggleTextFlag("bold");
+
+$("italicBtn").onclick=()=>toggleTextFlag("italic");
+
+$("shadowBtn").onclick=()=>toggleTextFlag("shadow");
+
+$("outlineBtn").onclick=()=>toggleTextFlag("outline");
+
+
+// ========================================
+// ADD TEXT
+// ========================================
+
+$("addTextBtn").onclick=()=>{
+
+    const id="text_"+Date.now();
+
+    model.texts.push({
+
+        id:id,
+
+        text:"Your birthday message",
+
+        x:540,
+
+        y:700,
+
+        font_size:42,
+
+        font_family:"Arial",
+
+        color:"#ffffff",
+
+        align:"center",
+
+        bold:false,
+
+        italic:false,
+
+        rotation:0,
+
+        line_spacing:1.2,
+
+        letter_spacing:0,
+
+        max_width:900,
+
+        shadow:true,
+
+        outline:false
+    });
+
+    selectedId=id;
+
+    syncControls();
+
+    draw();
+
+    pushHistory();
+};
+
+
+// ========================================
+// DELETE TEXT
+// ========================================
+
+$("deleteTextBtn").onclick=()=>{
+
+    if(!selectedId)return;
+
+    model.texts=model.texts.filter(
+        t=>t.id!==selectedId
+    );
+
+    selectedId=model.texts[0]?.id||null;
+
+    syncControls();
+
+    draw();
+
+    pushHistory();
+};
+
+
+// ========================================
+// PHOTO CONTROLS
+// ========================================
+
+function updatePhotoControls(){
+
+    const p=model.photo;
+
+    p.x=Number($("photoX").value)-p.width/2;
+
+    p.y=Number($("photoY").value)-p.height/2;
+
+    p.zoom=Number($("photoZoom").value);
+
+    p.rotation=Number($("photoRotation").value);
+
+    draw();
+}
+
+
+[
+    "photoZoom",
+    "photoX",
+    "photoY",
+    "photoRotation"
+].forEach(id=>{
+
+    $(id).addEventListener(
+        "input",
+        updatePhotoControls
+    );
+
+    $(id).addEventListener(
+        "change",
+        ()=>{
+            updatePhotoControls();
+            pushHistory();
+        }
+    );
+});
+
+
+$("rotateLeft").onclick=()=>{
+
+    $("photoRotation").value=
+        Number($("photoRotation").value)-90;
+
+    updatePhotoControls();
+
+    pushHistory();
+};
+
+
+$("rotateRight").onclick=()=>{
+
+    $("photoRotation").value=
+        Number($("photoRotation").value)+90;
+
+    updatePhotoControls();
+
+    pushHistory();
+};
+
+
+$("flipPhoto").onclick=()=>{
+
+    model.photo.flip=!model.photo.flip;
+
+    draw();
+
+    pushHistory();
+};
+
+
+// ========================================
+// REPLACE PHOTO
+// ========================================
+
+$("photoInput").onchange=e=>{
+
+    const file=e.target.files[0];
+
+    if(!file)return;
+
+    if(!file.type.startsWith("image/")){
+
+        alert("Choose an image file.");
+
+        return;
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=()=>{
+
+        photoDataURL=reader.result;
+
+        photoSourceURL=photoDataURL;
+
+        loadPhoto(photoDataURL).then(()=>{
+
+            setStatus("Photograph replaced.");
+
+            pushHistory();
+        });
+    };
+
+    reader.readAsDataURL(file);
+};
+
+
+// ========================================
+// BACKGROUND COLOURS
+// ========================================
+
+["bgTop","bgBottom"].forEach(id=>{
+
+    $(id).addEventListener(
+        "input",
+        ()=>{
+
+            model.background[
+                id==="bgTop"?"top":"bottom"
+            ]=$(id).value;
+
+            draw();
+        }
+    );
+
+    $(id).addEventListener(
+        "change",
+        pushHistory
+    );
+});
+
+
+// ========================================
+// DRAG TEXT AND PHOTO
+// ========================================
+
+function canvasPoint(event){
+
+    const rect=canvas.getBoundingClientRect();
+
+    return {
+
+        x:(event.clientX-rect.left)*
+            canvas.width/rect.width,
+
+        y:(event.clientY-rect.top)*
+            canvas.height/rect.height
+    };
+}
+
+
+canvas.addEventListener("pointerdown",event=>{
+
+    const point=canvasPoint(event);
+
+    for(
+        let i=model.texts.length-1;
+        i>=0;
+        i--
+    ){
+
+        const t=model.texts[i];
+
+        const w=Number(t.max_width)||500;
+
+        const h=(Number(t.font_size)||36)*2.5;
+
+        if(
+            point.x>=t.x-w/2 &&
+            point.x<=t.x+w/2 &&
+            point.y>=t.y-h/2 &&
+            point.y<=t.y+h/2
+        ){
+
+            selectedId=t.id;
+
+            dragState={
+
+                type:"text",
+
+                id:t.id,
+
+                dx:point.x-t.x,
+
+                dy:point.y-t.y
+            };
+
+            syncControls();
+
+            canvas.setPointerCapture(event.pointerId);
+
+            draw();
+
+            return;
+        }
+    }
+
+    const p=model.photo;
+
+    if(
+        point.x>=p.x &&
+        point.x<=p.x+p.width &&
+        point.y>=p.y &&
+        point.y<=p.y+p.height
+    ){
+
+        dragState={
+
+            type:"photo",
+
+            dx:point.x-(p.x+p.width/2),
+
+            dy:point.y-(p.y+p.height/2)
+        };
+
+        canvas.setPointerCapture(event.pointerId);
+    }
+});
+
+
+canvas.addEventListener("pointermove",event=>{
+
+    if(!dragState)return;
+
+    const point=canvasPoint(event);
+
+    if(dragState.type==="text"){
+
+        const t=model.texts.find(
+            item=>item.id===dragState.id
+        );
+
+        if(!t)return;
+
+        t.x=Math.max(
+            0,
+            Math.min(1080,point.x-dragState.dx)
+        );
+
+        t.y=Math.max(
+            0,
+            Math.min(1350,point.y-dragState.dy)
+        );
+
+        $("textX").value=t.x;
+
+        $("textY").value=t.y;
+
+    }else{
+
+        const p=model.photo;
+
+        p.x=point.x-dragState.dx-p.width/2;
+
+        p.y=point.y-dragState.dy-p.height/2;
+
+        $("photoX").value=p.x+p.width/2;
+
+        $("photoY").value=p.y+p.height/2;
+    }
+
+    draw();
+});
+
+
+canvas.addEventListener("pointerup",()=>{
+
+    if(dragState){
+
+        dragState=null;
+
+        pushHistory();
+    }
+});
+
+
+canvas.addEventListener("pointercancel",()=>{
+
+    dragState=null;
+});
+
+
+// ========================================
+// UNDO / REDO
+// ========================================
+
+$("undoBtn").onclick=undo;
+
+$("redoBtn").onclick=redo;
+
+
+// ========================================
+// RESET
+// ========================================
+
+$("resetBtn").onclick=()=>{
+
+    if(!confirm("Reset all poster edits?"))return;
+
+    model=clone(originalModel||defaultComposition);
+
+    selectedId=model.texts[0]?.id||null;
+
+    photoDataURL=null;
+
+    photoSourceURL=photoURL||"";
+
+    if(photoSourceURL){
+        loadPhoto(photoSourceURL);
+    }
+
+    syncControls();
+
+    draw();
+
+    pushHistory();
+};
+
+
+// ========================================
+// DOWNLOAD POSTER
+// ========================================
+
+$("downloadBtn").onclick=()=>{
+
+    // Render without selection outline.
+
+    draw(false);
+
+    const imageData=canvas.toDataURL("image/png");
+
+    const a=document.createElement("a");
+
+    a.download="birthday_poster.png";
+
+    a.href=imageData;
+
+    a.click();
+
+    draw(true);
+};
+
+
+// ========================================
+// SAVE POSTER AND COMPOSITION
+// ========================================
+
+$("saveBtn").onclick=async()=>{
+
+    setStatus("Saving poster and editable design...");
+
+    try{
+
+        // Remove selection outline before creating saved image.
+
+        draw(false);
+
+        const imageData=canvas.toDataURL("image/png");
+
+        // Restore editor selection outline.
+
+        draw(true);
+
+        // Save the complete editable composition.
+
+        const compositionData={
+
+            ...clone(model),
+
+            photo_data_url:photoDataURL||null
+        };
+
+        const response=await fetch(
+            "{{ url_for('save_edited_poster_route') }}",
+            {
+
+                method:"POST",
+
+                headers:{
+                    "Content-Type":"application/json"
+                },
+
+                body:JSON.stringify({
+
+                    image:imageData,
+
+                    person_id:personId,
+
+                    name:personName,
+
+                    composition:compositionData
+                })
+            }
+        );
+
+        const result=await response.json();
+
+        if(!response.ok){
+
+            throw new Error(
+                result.error||"Unable to save poster."
+            );
+        }
+
+        // Keep the saved photograph available for later edits.
+
+        originalModel=clone(model);
+
+        setStatus(
+            "✅ Poster and editable design saved successfully!"
+        );
+
+    }catch(error){
+
+        draw(true);
+
+        setStatus(
+            "❌ Save failed: "+error.message
+        );
+    }
+};
+
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+loadComposition();
+
+</script>
+
+</body>
+</html>

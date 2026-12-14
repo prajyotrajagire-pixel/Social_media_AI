@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Wish Generator | Birthday Automation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: #302052;
+
+            background:
+                radial-gradient(circle at 10% 10%, #fbdcf0, transparent 35%),
+                radial-gradient(circle at 90% 90%, #d9c7ff, transparent 35%),
+                linear-gradient(135deg, #fdf8ff, #f4eaff);
+
+            padding: 30px 5%;
+        }
+
+        .main-container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .page-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+
+        .back-button,
+        .dashboard-button {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-button {
+            color: #7957d5;
+            background: white;
+            border: 1px solid #d9c6ff;
+        }
+
+        .dashboard-button {
+            color: white;
+            background: linear-gradient(120deg, #7957d5, #b45bd8);
+            border: none;
+            box-shadow: 0 5px 15px #7957d540;
+        }
+
+        .back-button:hover,
+        .dashboard-button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* HEADER */
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .birthday-icon {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            color: #633bb5;
+        }
+
+        .page-heading p {
+            margin-top: 10px;
+            color: #796a94;
+            font-size: 16px;
+        }
+
+        .heading-decoration {
+            margin-top: 15px;
+            color: #d64e9c;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        /* MAIN CARD */
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 38px;
+            border-radius: 25px;
+            border: 1px solid #e8d9ff;
+            box-shadow: 0 15px 45px #7551ad20;
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .magic-icon {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8c45e8, #ed65b3);
+            color: white;
+            font-size: 32px;
+            box-shadow: 0 7px 20px #a45cdb45;
+            flex-shrink: 0;
+        }
+
+        .card-heading h2 {
+            color: #58339e;
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+        }
+
+        .card-heading p {
+            color: #85769b;
+            font-size: 14px;
+            margin-top: 6px;
+        }
+
+        /* FORM GRID */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 5px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #493276;
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 11px;
+        }
+
+        .form-group input[type="text"],
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddc9ff;
+            border-radius: 13px;
+            outline: none;
+            background: #fcfaff;
+            color: #51377e;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #7957d5;
+            box-shadow: 0 0 0 4px #7957d51c;
+            background: white;
+        }
+
+        /* PLATFORM SECTION */
+
+        .platform-section {
+            margin-top: 28px;
+        }
+
+        .platform-section h3 {
+            color: #493276;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .helper-text {
+            font-size: 13px;
+            color: #8978a8;
+            margin-bottom: 15px;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+        }
+
+        .platform-option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 17px 10px;
+            background: #faf6ff;
+            border: 1px solid #e3d2ff;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            color: #593a91;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .platform-option:hover {
+            background: #f0e5ff;
+            border-color: #a77ce8;
+            transform: translateY(-3px);
+        }
+
+        .platform-option input {
+            accent-color: #7957d5;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* GENERATE BUTTON */
+
+        .generate-button {
+            display: block;
+            width: 55%;
+            min-width: 260px;
+            margin: 35px auto 0;
+            padding: 17px;
+            border: none;
+            border-radius: 30px;
+
+            background: linear-gradient(
+                110deg,
+                #8536e8,
+                #bd48c5,
+                #f06d9d
+            );
+
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+
+            box-shadow: 0 8px 22px #a34bd344;
+            transition: 0.3s;
+        }
+
+        .generate-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 27px #a34bd355;
+        }
+
+        /* FEATURE BADGES */
+
+        .feature-section {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 27px;
+        }
+
+        .feature {
+            padding: 13px 19px;
+            background: #ffffffc9;
+            color: #673eb1;
+            border: 1px solid #e4caff;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 30px;
+            color: #9678bd;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 750px) {
+
+            body {
+                padding: 20px 4%;
+            }
+
+            .page-heading h1 {
+                font-size: 30px;
+            }
+
+            .form-card {
+                padding: 23px 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .generate-button {
+                width: 100%;
+                min-width: unset;
+            }
+
+            .card-heading h2 {
+                font-size: 20px;
+            }
+        }
+
+        @media(max-width: 400px) {
+
+            .back-button,
+            .dashboard-button {
+                padding: 10px;
+                font-size: 11px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- NAVIGATION -->
+
+    <div class="page-navigation">
+
+        <button type="button"
+                class="back-button"
+                onclick="goBack()">
+            ← Back
+        </button>
+
+        <a href="{{ url_for('home') }}"
+           class="dashboard-button">
+            ⌂ Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div class="birthday-icon">🎂🎁</div>
+
+        <h1>AI Wish Generator</h1>
+
+        <p>
+            Create beautiful personalized birthday wishes
+            for your special people.
+        </p>
+
+        <div class="heading-decoration">
+            ✨ Make Every Birthday Special! ✨
+        </div>
+
+    </div>
+
+
+    <!-- GENERATOR CARD -->
+
+    <div class="form-card">
+
+        <div class="card-heading">
+
+            <div class="magic-icon">🪄</div>
+
+            <div>
+                <h2>Create Birthday Wishes</h2>
+
+                <p>
+                    Spread happiness with personalized AI wishes.
+                </p>
+            </div>
+
+        </div>
+
+
+        <form action="{{ url_for('generate_wish') }}"
+              method="POST">
+
+            <div class="form-grid">
+
+                <!-- PERSON NAME -->
+
+                <div class="form-group">
+
+                    <label for="friend_name">
+                        👤 Person's Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="friend_name"
+                        name="friend_name"
+                        placeholder="Enter person's name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- RELATIONSHIP -->
+
+                <div class="form-group">
+
+                    <label for="relationship">
+                        💜 Relationship
+                    </label>
+
+                    <input
+                        type="text"
+                        id="relationship"
+                        name="relationship"
+                        placeholder="Friend, Mother, Teacher, Colleague..."
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TONE -->
+
+                <div class="form-group">
+
+                    <label for="tone">
+                        💗 Choose Wish Tone
+                    </label>
+
+                    <select id="tone" name="tone" required>
+
+                        <option value="Heartfelt">💗 Heartfelt</option>
+
+                        <option value="Funny">😂 Funny</option>
+
+                        <option value="Emotional">🥰 Emotional</option>
+
+                        <option value="Friendly">😊 Friendly</option>
+
+                        <option value="Professional">🌟 Professional</option>
+
+                        <option value="Inspirational">✨ Inspirational</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- PLATFORM SELECTION -->
+
+            <div class="platform-section">
+
+                <h3>📱 Select Platforms</h3>
+
+                <p class="helper-text">
+                    You can select multiple platforms.
+                </p>
+
+                <div class="platform-grid">
+
+                    <label class="platform-option">
+
+                        <input
+                            type="checkbox"
+                            name="platforms"
+                            value="Instagram"
+                        >
+
+                        <span>📸 Instagram</span>
+
+                    </label>
+
+
+                    <label class="platform-option">
+
+                        <input
+                            type="checkbox"
+                            name="platforms"
+                            value="WhatsApp"
+                        >
+
+                        <span>💬 WhatsApp</span>
+
+                    </label>
+
+
+                    <label class="platform-option">
+
+                        <input
+                            type="checkbox"
+                            name="platforms"
+                            value="Facebook"
+                        >
+
+                        <span>🌐 Facebook</span>
+
+                    </label>
+
+
+                    <label class="platform-option">
+
+                        <input
+                            type="checkbox"
+                            name="platforms"
+                            value="LinkedIn"
+                        >
+
+                        <span>💼 LinkedIn</span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- GENERATE -->
+
+            <button type="submit" class="generate-button">
+                ✨ Generate Birthday Wishes &nbsp; →
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- FEATURES -->
+
+    <div class="feature-section">
+
+        <div class="feature">
+            ⭐ Personalized Wishes
+        </div>
+
+        <div class="feature">
+            ⚡ Multiple Platforms
+        </div>
+
+        <div class="feature">
+            🎁 Beautiful Messages
+        </div>
+
+        <div class="feature">
+            💗 Make It Memorable
+        </div>
+
+    </div>
+
+
+    <div class="footer-text">
+        Made with 💜 to spread happiness!
+    </div>
+
+</div>
+
+
+<script>
+
+    function goBack() {
+
+        if (window.history.length > 1) {
+
+            window.history.back();
+
+        } else {
+
+            window.location.href = "{{ url_for('home') }}";
+
+        }
+
+    }
+
+</script>
+
+</body>
+</html>

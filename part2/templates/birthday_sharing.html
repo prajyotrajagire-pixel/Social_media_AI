@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Sharing | BirthdayAI</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #f5f1ff;
+    color: #30264a;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(135deg, #7652c8, #a66bd8);
+    color: white;
+    padding: 30px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    margin: 10px 0;
+}
+
+.back-button {
+    display: inline-block;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+/* CARDS */
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 5px 20px rgba(70,40,120,.07);
+}
+
+.card h2 {
+    color: #6741a5;
+    margin-top: 0;
+}
+
+.section-description {
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.step-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+}
+
+.step-number {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee7fb;
+    color: #6741a5;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.step-heading h2 {
+    margin: 0;
+}
+
+/* FORMS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+select,
+input[type="text"],
+input[type="date"] {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ded4f0;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    color: #30264a;
+}
+
+select:focus,
+input:focus {
+    outline: none;
+    border-color: #7952c8;
+    box-shadow: 0 0 0 3px rgba(121,82,200,.1);
+}
+
+/* PLATFORM OPTIONS */
+
+.platform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.platform-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #e4daf4;
+    border-radius: 12px;
+    background: #fbf9ff;
+    cursor: pointer;
+    margin: 0;
+}
+
+.platform-option:hover {
+    background: #f2ecff;
+    border-color: #b49bdf;
+}
+
+.platform-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #7952c8;
+}
+
+/* BUTTONS */
+
+.primary-button {
+    border: none;
+    background: #7952c8;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: #623ba9;
+}
+
+.secondary-button {
+    display: inline-block;
+    padding: 10px 15px;
+    border-radius: 9px;
+    border: 1px solid #d9cdf1;
+    background: #f4efff;
+    color: #5a379a;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background: #eae0fb;
+}
+
+.danger-button {
+    background: #fff0f0;
+    border-color: #f0c4c4;
+    color: #a52c2c;
+}
+
+.danger-button:hover {
+    background: #fde1e1;
+}
+
+.success-button {
+    background: #e9f9ee;
+    border-color: #bfe5c9;
+    color: #287a3c;
+}
+
+.success-button:hover {
+    background: #d8f3e0;
+}
+
+/* GENERATED MESSAGES */
+
+.message-card {
+    background: #fbf9ff;
+    border: 1px solid #e6dcf5;
+    padding: 20px;
+    border-radius: 14px;
+    margin-top: 18px;
+}
+
+.message-card h3 {
+    color: #6843a8;
+    margin-top: 0;
+}
+
+.message-text {
+    white-space: pre-wrap;
+    line-height: 1.7;
+    background: white;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* POSTER */
+
+.poster-preview {
+    max-width: 280px;
+    width: 100%;
+    display: block;
+    margin-top: 15px;
+    border-radius: 12px;
+}
+
+/* NOTICE */
+
+.notice {
+    background: #fff8e9;
+    border-left: 4px solid #e8a83d;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+/* FLASH */
+
+.flash-message {
+    padding: 13px;
+    background: #ffecec;
+    color: #a52c2c;
+    border-radius: 9px;
+    margin-bottom: 15px;
+}
+
+.flash-message.success {
+    background: #e3f8e9;
+    color: #287a3c;
+}
+
+/* EMPTY MESSAGE */
+
+.empty-message {
+    color: #777;
+    padding: 17px;
+    background: #fafafa;
+    border-radius: 10px;
+    line-height: 1.6;
+}
+
+/* SCHEDULE CARDS */
+
+.schedule-card {
+    background: #fbf9ff;
+    border: 1px solid #e6dcf5;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 15px 0;
+}
+
+.schedule-card h3 {
+    color: #6843a8;
+    margin-top: 0;
+}
+
+.schedule-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.schedule-actions form {
+    margin: 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #eee7fb;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* TABLE */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+th {
+    color: #6741a5;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+/* TIME PICKER */
+
+.time-picker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 350px;
+}
+
+.time-picker select {
+    padding: 12px;
+    border: 1px solid #ded4f0;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+    color: #30264a;
+}
+
+.time-hour,
+.time-minute {
+    flex: 1;
+}
+
+.time-period {
+    width: 85px;
+}
+
+.time-picker span {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.time-help {
+    display: block;
+    color: #777;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+/* DIVIDER */
+
+.workflow-divider {
+    border: none;
+    border-top: 1px solid #eee5f8;
+    margin: 28px 0;
+}
+
+/* SELECTED INFORMATION */
+
+.selected-info {
+    background: #f4efff;
+    border: 1px solid #e3d7f8;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    line-height: 1.8;
+}
+
+.selected-info strong {
+    color: #6741a5;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .platform-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 23px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .time-picker {
+        gap: 5px;
+    }
+
+    .time-picker select {
+        padding: 10px 5px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+    <a href="{{ url_for('home') }}" class="back-button">
+        ← Back to Dashboard
+    </a>
+
+    <h1>🎉 Birthday Sharing & Messaging</h1>
+
+    <p>
+        Generate birthday content once and reuse it
+        to schedule Status and Story sharing reminders.
+    </p>
+
+</div>
+
+
+<!-- FLASH MESSAGES -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% for category, message in messages %}
+
+        <div class="flash-message {{ category }}">
+            {{ message }}
+        </div>
+
+    {% endfor %}
+
+{% endwith %}
+
+
+<!-- STEP 1: PREPARE CONTENT -->
+
+<section class="card">
+
+    <div class="step-heading">
+
+        <div class="step-number">1</div>
+
+        <h2>Prepare Birthday Content</h2>
+
+    </div>
+
+    <p class="section-description">
+
+        Select the birthday person, platforms, tone and poster.
+        These selections will automatically be reused
+        when you schedule sharing.
+
+    </p>
+
+
+    {% if birthdays %}
+
+    <form method="POST"
+          action="{{ url_for('sharing.birthday_sharing') }}">
+
+        <!-- PERSON -->
+
+        <div class="form-group">
+
+            <label>Select Birthday Person</label>
+
+            <select name="person_id" required>
+
+                <option value="">
+                    -- Select a saved birthday --
+                </option>
+
+                {% for person in birthdays %}
+
+                <option value="{{ person['id'] }}"
+                    {% if selected_person_id|string == person['id']|string %}
+                        selected
+                    {% endif %}>
+
+                    {{ person['name'] }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- CONTENT TYPE -->
+
+        <div class="form-group">
+
+            <label>Content Type</label>
+
+            <select name="message_type">
+
+                <option value="caption"
+                    {% if message_type == 'caption' %}selected{% endif %}>
+
+                    Social Media Caption
+
+                </option>
+
+                <option value="message"
+                    {% if message_type == 'message' %}selected{% endif %}>
+
+                    Personal Birthday Message
+
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- TONE -->
+
+        <div class="form-group">
+
+            <label>Message Tone</label>
+
+            <select name="tone">
+
+                {% for tone in ['Heartfelt', 'Funny', 'Emotional', 'Formal', 'Short and Sweet'] %}
+
+                <option value="{{ tone }}"
+                    {% if selected_tone == tone %}selected{% endif %}>
+
+                    {{ tone }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- PLATFORMS -->
+
+        <div class="form-group">
+
+            <label>Select Platforms</label>
+
+            <div class="platform-grid">
+
+                {% for platform in platforms %}
+
+                <label class="platform-option">
+
+                    <input type="checkbox"
+                           name="platforms"
+                           value="{{ platform }}"
+                           {% if platform in selected_platforms %}
+                               checked
+                           {% endif %}>
+
+                    {{ platform }}
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            <small class="time-help">
+                Select one or multiple platforms.
+            </small>
+
+        </div>
+
+
+        <!-- POSTER -->
+
+        <div class="form-group">
+
+            <label>Saved Birthday Poster (Optional)</label>
+
+            <select name="poster_path">
+
+                <option value="">
+                    -- No poster selected --
+                </option>
+
+                {% for poster in saved_posters %}
+
+                <option value="{{ poster['poster_path'] }}"
+                    {% if selected_poster == poster['poster_path'] %}
+                        selected
+                    {% endif %}>
+
+                    {{ poster['person_name'] }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <button class="primary-button" type="submit">
+
+            ✨ Generate Birthday Content
+
+        </button>
+
+    </form>
+
+    {% else %}
+
+    <div class="empty-message">
+
+        No saved birthdays found.
+        Add a birthday from your dashboard before continuing.
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- GENERATED CONTENT -->
+
+{% if generated_messages %}
+
+<section class="card">
+
+    <div class="step-heading">
+
+        <div class="step-number">✓</div>
+
+        <h2>Generated Birthday Content</h2>
+
+    </div>
+
+    <p class="section-description">
+
+        Your messages are ready.
+        These exact messages will be reused for scheduling.
+
+    </p>
+
+
+    <!-- SELECTED DETAILS -->
+
+    <div class="selected-info">
+
+        <strong>Birthday Person:</strong>
+        {{ session.get('prepared_sharing', {}).get('person_name', '') }}
+
+        <br>
+
+        <strong>Selected Platforms:</strong>
+
+        {{ selected_platforms|join(', ') }}
+
+        <br>
+
+        <strong>Message Tone:</strong>
+        {{ selected_tone }}
+
+        <br>
+
+        <strong>Content Type:</strong>
+
+        {% if message_type == 'caption' %}
+            Social Media Caption
+        {% else %}
+            Personal Birthday Message
+        {% endif %}
+
+        <br>
+
+        <strong>Poster:</strong>
+
+        {% if selected_poster %}
+            Selected
+        {% else %}
+            No poster selected
+        {% endif %}
+
+    </div>
+
+
+    <!-- DISPLAY MESSAGES -->
+
+    {% for platform, message in generated_messages.items() %}
+
+    <div class="message-card">
+
+        <h3>{{ platform }}</h3>
+
+        <div class="message-text"
+             id="message-{{ loop.index }}">{{ message }}</div>
+
+
+        <div class="message-actions">
+
+            <button class="secondary-button"
+                    type="button"
+                    onclick="copyMessage('message-{{ loop.index }}')">
+
+                📋 Copy Message
+
+            </button>
+
+
+            {% if platform == "WhatsApp" %}
+
+            <a class="secondary-button"
+               href="https://wa.me/?text={{ message|urlencode }}"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Open WhatsApp
+
+            </a>
+
+            {% elif platform == "Instagram" %}
+
+            <a class="secondary-button"
+               href="https://www.instagram.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Open Instagram
+
+            </a>
+
+            {% elif platform == "Facebook" %}
+
+            <a class="secondary-button"
+               href="https://www.facebook.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Open Facebook
+
+            </a>
+
+            {% elif platform == "LinkedIn" %}
+
+            <a class="secondary-button"
+               href="https://www.linkedin.com/feed/"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                Open LinkedIn
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+
+    <div class="notice">
+
+        <strong>Important:</strong>
+
+        The generated content is retained.
+        You do not need to select the birthday person,
+        platforms, tone or poster again.
+
+    </div>
+
+</section>
+
+
+<!-- STEP 2: SCHEDULE SHARING -->
+
+<section class="card">
+
+    <div class="step-heading">
+
+        <div class="step-number">2</div>
+
+        <h2>Schedule Status & Story Sharing</h2>
+
+    </div>
+
+    <p class="section-description">
+
+        Your generated content and previous selections
+        will automatically be used here.
+
+        Just select the sharing type, date and time.
+
+    </p>
+
+
+    <form method="POST"
+          action="{{ url_for('sharing.schedule_sharing') }}">
+
+        <!-- Platform and content type are reused from the generated content. -->
+
+        <!-- DATE -->
+
+        <div class="form-group">
+
+            <label>Select Sharing Date</label>
+
+            <input type="date"
+                   name="schedule_date"
+                   min="{{ today_date }}"
+                   value="{{ today_date }}"
+                   required>
+
+        </div>
+
+
+        <!-- TIME -->
+
+        <div class="form-group">
+
+            <label>Select Sharing Time</label>
+
+            <div class="time-picker" data-time-picker data-initial-time="{{ default_hour|default('9') }}:{{ default_minute|default('00') }}">
+
+                <select class="time-hour" name="schedule_hour" aria-label="Hour" required></select>
+                <span>:</span>
+                <select class="time-minute" name="schedule_minute" aria-label="Minute" required></select>
+                <select class="time-period" name="schedule_period" aria-label="AM or PM" required>
+                    <option value="AM">AM</option>
+                    <option value="PM">PM</option>
+                </select>
+
+            </div>
+
+            <small class="time-help">
+
+                Default time is 09:00 AM.
+                You can select your preferred time.
+
+            </small>
+
+        </div>
+
+
+        <button type="submit" class="primary-button">
+
+            🗓️ Schedule Birthday Sharing
+
+        </button>
+
+    </form>
+
+
+    <div class="notice">
+
+        <strong>🔔 Reminder Information</strong>
+
+        <p>
+
+            BirthdayAI will generate reminders one day before
+            and on the scheduled date.
+
+        </p>
+
+        <p>
+
+            <strong>Note:</strong>
+
+            The application prepares content and schedules reminders.
+            You must complete the actual Status or Story sharing
+            manually on the selected platform.
+
+        </p>
+
+    </div>
+
+</section>
+
+{% else %}
+
+<section class="card">
+
+    <div class="step-heading">
+
+        <div class="step-number">2</div>
+
+        <h2>Schedule Status & Story Sharing</h2>
+
+    </div>
+
+    <div class="empty-message">
+
+        First generate birthday content using Step 1.
+        The scheduling section will appear automatically
+        after your messages are generated.
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- STEP 3: REMINDERS -->
+
+<section class="card">
+
+    <div class="step-heading">
+
+        <div class="step-number">3</div>
+
+        <h2>🔔 Schedule Reminders</h2>
+
+    </div>
+
+    {% if schedule_notifications %}
+
+        {% for notification in schedule_notifications %}
+
+        <div class="schedule-card">
+
+            <h3>{{ notification['person_name'] }}</h3>
+
+            <p>{{ notification['message'] }}</p>
+
+            <span class="status">
+                {{ notification['reminder_type'] }}
+            </span>
+
+            <div class="schedule-actions">
+                <form method="POST"
+                      action="{{ url_for('sharing.delete_sharing_reminder', notification_id=notification['id']) }}"
+                      onsubmit="return confirm('Delete this reminder only? The upcoming schedule will remain unchanged.');">
+
+                    <button type="submit"
+                            class="secondary-button danger-button">
+                        🗑️ Delete Reminder
+                    </button>
+
+                </form>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+    <div class="empty-message">
+
+        No sharing reminders yet.
+        Reminders will appear one day before
+        and on the scheduled date.
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- UPCOMING SCHEDULES -->
+
+<section class="card">
+
+    <h2>📅 Upcoming Scheduled Sharing</h2>
+
+    <p class="section-description">
+
+        View, edit, cancel, delete or mark your scheduled sharing activities as completed.
+
+    </p>
+
+    {% if schedules %}
+
+        {% for schedule in schedules %}
+
+        {% set schedule_datetime = schedule['scheduled_at']|string|replace('T', ' ') %}
+        {% set schedule_parts = schedule_datetime.split(' ') %}
+        {% set schedule_date = schedule_parts[0] %}
+        {% set time_parts = schedule_time_parts[schedule['id']] %}
+
+        <div class="schedule-card">
+
+            <h3>{{ schedule['person_name'] }}</h3>
+
+            <p>
+
+                <strong>Platform:</strong>
+                {{ schedule['platform'] }}
+
+            </p>
+
+            <p>
+
+                <strong>Sharing Type:</strong>
+                {{ schedule['content_type'] }}
+
+            </p>
+
+            <p>
+
+                <strong>Date:</strong>
+                {{ schedule_date }}
+
+            </p>
+
+            <p>
+
+                <strong>Time:</strong>
+
+                <span class="formatted-time">
+                    {{ time_parts['hour'] }}:{{ time_parts['minute'] }} {{ time_parts['period'] }}
+                </span>
+
+            </p>
+
+            <p>
+
+                <strong>Status:</strong>
+
+                <span class="status">
+                    {{ schedule['status'] }}
+                </span>
+
+            </p>
+
+
+            {% if schedule['poster_path'] %}
+
+            <img class="poster-preview"
+                 src="{{ url_for('static', filename=schedule['poster_path']) }}"
+                 alt="Scheduled birthday poster">
+
+            {% endif %}
+
+
+            {% if schedule['status'] == 'Scheduled' %}
+
+            <!-- EDIT SCHEDULE -->
+
+            <form method="POST"
+                  action="{{ url_for('sharing.edit_sharing_schedule', schedule_id=schedule['id']) }}">
+
+                <div class="form-group">
+
+                    <label>Change Date</label>
+
+                    <input type="date"
+                           name="schedule_date"
+                           min="{{ today_date }}"
+                           value="{{ schedule_date }}"
+                           required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>Change Time</label>
+
+                    <div class="time-picker" data-time-picker data-initial-time="{{ time_parts['hour'] }}:{{ time_parts['minute'] }} {{ time_parts['period'] }}">
+
+                        <select class="time-hour" name="schedule_hour" aria-label="Hour" required></select>
+                        <span>:</span>
+                        <select class="time-minute" name="schedule_minute" aria-label="Minute" required></select>
+                        <select class="time-period" name="schedule_period" aria-label="AM or PM" required>
+                            <option value="AM">AM</option>
+                            <option value="PM">PM</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="secondary-button">
+
+                    Save Date and Time Changes
+
+                </button>
+
+            </form>
+
+
+            <!-- CANCEL, COMPLETE AND DELETE -->
+
+            <div class="schedule-actions">
+
+                <form method="POST"
+                      action="{{ url_for('sharing.cancel_sharing_schedule', schedule_id=schedule['id']) }}"
+                      onsubmit="return confirm('Cancel this schedule?');">
+
+                    <button type="submit"
+                            class="secondary-button danger-button">
+
+                        Cancel Schedule
+
+                    </button>
+
+                </form>
+
+
+                <form method="POST"
+                      action="{{ url_for('sharing.complete_sharing_schedule', schedule_id=schedule['id']) }}"
+                      onsubmit="return confirm('Have you completed sharing?');">
+
+                    <button type="submit"
+                            class="secondary-button success-button">
+
+                        Mark as Completed
+
+                    </button>
+
+                </form>
+
+
+                <form method="POST"
+                      action="{{ url_for('sharing.delete_sharing_schedule', schedule_id=schedule['id']) }}"
+                      onsubmit="return confirm('Permanently delete this schedule and its reminders? Its history entry will remain marked as Cancelled.');">
+
+                    <button type="submit"
+                            class="secondary-button danger-button">
+                        🗑️ Delete Schedule
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+    <div class="empty-message">
+
+        No scheduled sharing activities found.
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- SHARING HISTORY -->
+
+<section class="card">
+
+    <h2>📜 Sharing History</h2>
+
+    <p class="section-description">
+        Delete individual history records when they are no longer needed.
+        Deleting a history record also deletes its linked schedule and reminders.
+    </p>
+
+    {% if sharing_history %}
+
+        <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Person</th>
+                    <th>Platform</th>
+                    <th>Content</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in sharing_history %}
+
+                <tr>
+
+                    <td>{{ item['person_name'] }}</td>
+
+                    <td>{{ item['platform'] }}</td>
+
+                    <td>{{ item['content_type'] }}</td>
+
+                    <td>{{ item['status'] }}</td>
+
+                    <td>{{ item['created_at'] }}</td>
+
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('sharing.delete_sharing_history', history_id=item['id']) }}"
+                              onsubmit="return confirm('Permanently delete this history record, its linked schedule and associated reminders?');">
+
+                            <button type="submit"
+                                    class="secondary-button danger-button">
+                                🗑️ Delete
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-message">
+
+        No sharing history available.
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+</div>
+
+
+<script>
+
+/* COPY GENERATED MESSAGE */
+
+function copyMessage(elementId) {
+
+    const message = document.getElementById(elementId).innerText;
+
+    navigator.clipboard.writeText(message)
+
+        .then(function () {
+
+            alert("Message copied successfully!");
+
+        })
+
+        .catch(function () {
+
+            alert("Unable to copy the message.");
+
+        });
+
+}
+
+
+/* INITIALIZE 12-HOUR TIME PICKERS */
+
+document.querySelectorAll("[data-time-picker]").forEach(function (picker) {
+    const hourSelect = picker.querySelector(".time-hour");
+    const minuteSelect = picker.querySelector(".time-minute");
+    const periodSelect = picker.querySelector(".time-period");
+
+    for (let hour = 1; hour <= 12; hour++) {
+        const option = document.createElement("option");
+        option.value = String(hour);
+        option.textContent = String(hour).padStart(2, "0");
+        hourSelect.appendChild(option);
+    }
+
+    for (let minute = 0; minute < 60; minute++) {
+        const option = document.createElement("option");
+        option.value = String(minute).padStart(2, "0");
+        option.textContent = String(minute).padStart(2, "0");
+        minuteSelect.appendChild(option);
+    }
+
+    const initial = (picker.dataset.initialTime || "9:00 AM").trim();
+    const match = initial.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+
+    if (match) {
+        let hour = parseInt(match[1], 10);
+        let minute = match[2];
+        let period = match[3] ? match[3].toUpperCase() : "AM";
+
+        /* Handle 24-hour values (0-23) when no AM/PM is given */
+        if (!match[3]) {
+            period = hour >= 12 ? "PM" : "AM";
+        }
+
+        hour = hour % 12 || 12;
+
+        hourSelect.value = String(hour);
+        minuteSelect.value = minute;
+        periodSelect.value = period;
+    } else {
+        hourSelect.value = "9";
+        minuteSelect.value = "00";
+        periodSelect.value = "AM";
+    }
+});
+
+</script>
+
+</body>
+</html>

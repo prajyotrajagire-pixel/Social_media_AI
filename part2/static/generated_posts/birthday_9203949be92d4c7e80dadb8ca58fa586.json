@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "width": 1080,
+  "height": 1350,
+  "background": {
+    "type": "gradient",
+    "top": "#efe1ff",
+    "bottom": "#ffe1ef"
+  },
+  "photo": {
+    "x": 140,
+    "y": 220,
+    "width": 800,
+    "height": 650,
+    "radius": 35,
+    "border": "#ffffff",
+    "border_width": 12,
+    "source": "uploaded",
+    "has_photo": true
+  },
+  "texts": [
+    {
+      "id": "birthday_heading",
+      "text": "🎉 HAPPY BIRTHDAY 🎂",
+      "x": 540,
+      "y": 59,
+      "font_size": 48,
+      "font_family": "Segoe UI Emoji",
+      "color": "#7138a8",
+      "align": "center",
+      "bold": true,
+      "italic": false,
+      "rotation": 0,
+      "line_spacing": 1.15,
+      "letter_spacing": 0,
+      "max_width": 1000
+    },
+    {
+      "id": "birthday_subheading",
+      "text": "A SPECIAL DAY FOR YOU!",
+      "x": 540,
+      "y": 144,
+      "font_size": 38,
+      "font_family": "Arial",
+      "color": "#70419a",
+      "align": "center",
+      "bold": false,
+      "italic": false,
+      "rotation": 0,
+      "line_spacing": 1.15,
+      "letter_spacing": 0,
+      "max_width": 1000
+    },
+    {
+      "id": "person_name",
+      "text": "Madhura",
+      "x": 540,
+      "y": 947,
+      "font_size": 64,
+      "font_family": "Arial",
+      "color": "#7138a8",
+      "align": "center",
+      "bold": false,
+      "italic": false,
+      "rotation": 0,
+      "line_spacing": 1.15,
+      "letter_spacing": 0,
+      "max_width": 980
+    },
+    {
+      "id": "birthday_wish",
+      "text": "Madhura 🌸,\n\nEvery moment with you feels like a beautiful sunrise—warm, vibrant, and full of promise. Today the universe celebrates the wonderful soul you are, and I’m endlessly grateful to share this journey with you. May your year ahead be painted with laughter, love, and dreams that dance into reality. 🎂✨\n\nHappy Birthday, my special star! 🌟💖 #BirthdayMagic #ForeverGrateful",
+      "x": 540,
+      "y": 1120,
+      "font_size": 35,
+      "font_family": "Segoe UI Emoji",
+      "color": "#49345d",
+      "align": "center",
+      "bold": false,
+      "italic": false,
+      "rotation": 0,
+      "line_spacing": 1.35,
+      "letter_spacing": 0,
+      "max_width": 900,
+      "max_lines": 5
+    },
+    {
+      "id": "footer",
+      "text": "💖 Made with love 💖",
+      "x": 540,
+      "y": 1285,
+      "font_size": 30,
+      "font_family": "Segoe UI Emoji",
+      "color": "#a33c87",
+      "align": "center",
+      "bold": false,
+      "italic": false,
+      "rotation": 0,
+      "line_spacing": 1.15,
+      "letter_spacing": 0,
+      "max_width": 700
+    }
+  ],
+  "divider": {
+    "x": 300,
+    "y": 1000,
+    "width": 480,
+    "height": 7,
+    "radius": 5,
+    "color": "#d59acd"
+  }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Birthday | Birthday Automation</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .edit-container {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .edit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .edit-card h1 {
+            margin-bottom: 25px;
+        }
+
+        .edit-card label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: 600;
+        }
+
+        .edit-card input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 9px;
+            box-sizing: border-box;
+        }
+
+        .current-photo {
+            display: block;
+            max-width: 250px;
+            max-height: 250px;
+            object-fit: contain;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+
+        .edit-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .edit-buttons button,
+        .edit-buttons a {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 9px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .update-button {
+            background: #7957d5;
+            color: white;
+        }
+
+        .back-button {
+            background: #eeeeee;
+            color: #333;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="edit-container">
+
+    <div class="edit-card">
+
+        <h1>✏️ Edit Birthday</h1>
+
+        <form
+            action="{{ url_for('edit_birthday', id=person['id']) }}"
+            method="POST"
+            enctype="multipart/form-data">
+
+            <label>Person's Name</label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ person['name'] }}"
+                required
+            >
+
+            <label>Birthday Date</label>
+
+            <input
+                type="date"
+                name="birthday"
+                value="{{ person['birthday'] }}"
+                required
+            >
+
+            {% if person['photo'] %}
+
+                <label>Current Photograph</label>
+
+                <img
+                    src="{{ url_for('photo_file', filename=person['photo']) }}"
+                    alt="Current Photograph"
+                    class="current-photo"
+                >
+
+            {% endif %}
+
+            <label>Change Photograph (Optional)</label>
+
+            <input
+                type="file"
+                name="photo"
+                accept=".jpg,.jpeg,.png,.webp"
+            >
+
+            <div class="edit-buttons">
+
+                <button
+                    type="submit"
+                    class="update-button">
+                    💾 Update Birthday
+                </button>
+
+                <button
+                    type="button"
+                    class="back-button"
+                    onclick="goBack()">
+                    ← Go Back
+                </button>
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="back-button">
+                    🏠 Dashboard
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function goBack() {
+
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = "/";
+    }
+
+}
+
+</script>
+
+</body>
+</html>

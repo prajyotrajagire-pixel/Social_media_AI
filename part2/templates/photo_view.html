@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>View Birthday Photograph</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card" style="text-align:center;">
+
+        <h1>📸 Birthday Photograph</h1>
+
+        <img
+            src="{{ url_for('photo_file', filename=filename) }}"
+            alt="Birthday Photograph"
+            style="
+                max-width:100%;
+                max-height:650px;
+                width:auto;
+                height:auto;
+                display:block;
+                margin:25px auto;
+                border-radius:15px;
+            "
+        >
+
+        <button class="btn btn-secondary"
+                onclick="goBack()">
+            ← Go Back
+        </button>
+
+        <a href="{{ url_for('home') }}"
+           class="btn">
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+function goBack() {
+    if (window.history.length > 1) {
+        window.history.back();
+    } else {
+        window.location.href = "/";
+    }
+}
+</script>
+
+</body>
+</html>

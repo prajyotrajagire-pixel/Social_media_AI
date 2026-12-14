@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Generated Birthday Wishes</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            padding: 30px 5%;
+            font-family: 'DM Sans', sans-serif;
+            color: #352354;
+
+            background:
+                radial-gradient(circle at 10% 10%, #fbdcf0, transparent 35%),
+                radial-gradient(circle at 90% 90%, #d9c7ff, transparent 35%),
+                linear-gradient(135deg, #fdf8ff, #f4eaff);
+        }
+
+        .main-container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .back-button,
+        .dashboard-button {
+            display: inline-block;
+            padding: 12px 21px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-button {
+            background: white;
+            color: #7957d5;
+            border: 1px solid #ddceff;
+        }
+
+        .dashboard-button {
+            background: linear-gradient(120deg, #7957d5, #b45bd8);
+            color: white;
+            box-shadow: 0 5px 15px #7957d540;
+        }
+
+        .back-button:hover,
+        .dashboard-button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* HEADER */
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-icon {
+            font-size: 55px;
+            margin-bottom: 12px;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 38px;
+            font-weight: 800;
+            color: #633bb5;
+        }
+
+        .header p {
+            margin-top: 10px;
+            color: #817196;
+            font-size: 15px;
+        }
+
+        .header-decoration {
+            margin-top: 14px;
+            color: #d6539c;
+            font-weight: 700;
+        }
+
+        /* PERSON DETAILS */
+
+        .person-card {
+            background: white;
+            border: 1px solid #eadcff;
+            border-radius: 20px;
+            padding: 22px 28px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            box-shadow: 0 8px 25px #7551ad15;
+        }
+
+        .person-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 29px;
+            background: linear-gradient(135deg, #e7d5ff, #ffdced);
+        }
+
+        .person-info h2 {
+            color: #58339e;
+            font-family: 'Outfit', sans-serif;
+            font-size: 21px;
+        }
+
+        .person-info p {
+            color: #8a7a9e;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+
+        /* SECTION HEADING */
+
+        .section-heading {
+            text-align: center;
+            margin: 30px 0 22px;
+        }
+
+        .section-heading h2 {
+            color: #633bb5;
+            font-family: 'Outfit', sans-serif;
+            font-size: 25px;
+        }
+
+        .section-heading p {
+            color: #897b9e;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        /* WISH CARDS */
+
+        .wish-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .wish-card {
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid #e8d9ff;
+            border-radius: 21px;
+            padding: 24px;
+            box-shadow: 0 10px 30px #7551ad15;
+            transition: 0.3s;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px #7551ad25;
+        }
+
+        .wish-card:nth-child(4n+1) {
+            border-top: 5px solid #9a63e5;
+        }
+
+        .wish-card:nth-child(4n+2) {
+            border-top: 5px solid #ed75ad;
+        }
+
+        .wish-card:nth-child(4n+3) {
+            border-top: 5px solid #6e9be9;
+        }
+
+        .wish-card:nth-child(4n) {
+            border-top: 5px solid #e9a64d;
+        }
+
+        .platform-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .platform-heading h3 {
+            color: #613eaa;
+            font-family: 'Outfit', sans-serif;
+            font-size: 19px;
+        }
+
+        .platform-badge {
+            background: #f1eaff;
+            color: #7957d5;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .wish-text {
+            background: linear-gradient(135deg, #fcf9ff, #fff5fa);
+            border: 1px solid #f0e5ff;
+            border-radius: 14px;
+            padding: 19px;
+            color: #51416f;
+            line-height: 1.8;
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-height: 130px;
+        }
+
+        /* COPY BUTTON */
+
+        .copy-button {
+            width: 100%;
+            margin-top: 17px;
+            padding: 12px;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(120deg, #7957d5, #ad63d9);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .copy-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px #7957d540;
+        }
+
+        /* ERROR MESSAGE */
+
+        .error-message {
+            background: #fff0f4;
+            color: #bd3768;
+            padding: 17px;
+            border-radius: 12px;
+            border: 1px solid #ffc9dc;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .empty-message {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            text-align: center;
+            color: #7957d5;
+            grid-column: 1 / -1;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-section {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        .action-button {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+            transition: 0.3s;
+        }
+
+        .generate-again {
+            background: linear-gradient(110deg, #8536e8, #ed70ad);
+            color: white;
+            box-shadow: 0 7px 18px #a34bd344;
+        }
+
+        .go-dashboard {
+            background: white;
+            color: #7957d5;
+            border: 1px solid #ddceff;
+        }
+
+        .action-button:hover {
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            color: #9a84b5;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 700px) {
+
+            body {
+                padding: 20px 4%;
+            }
+
+            .header h1 {
+                font-size: 29px;
+            }
+
+            .wish-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .person-card {
+                padding: 18px;
+            }
+
+            .navigation {
+                gap: 8px;
+            }
+
+            .back-button,
+            .dashboard-button {
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- NAVIGATION -->
+
+    <div class="navigation">
+
+        <button type="button"
+                class="back-button"
+                onclick="goBack()">
+            ← Back
+        </button>
+
+        <a href="{{ url_for('home') }}"
+           class="dashboard-button">
+            ⌂ Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="header-icon">🎂🎁</div>
+
+        <h1>Your Birthday Wishes Are Ready!</h1>
+
+        <p>
+            Beautiful messages created with AI to spread happiness.
+        </p>
+
+        <div class="header-decoration">
+            ✨ A little wish can make someone's day special! ✨
+        </div>
+
+    </div>
+
+
+    <!-- ERROR -->
+
+    {% if error %}
+
+        <div class="error-message">
+            {{ error }}
+        </div>
+
+    {% endif %}
+
+
+    <!-- PERSON INFORMATION -->
+
+    <div class="person-card">
+
+        <div class="person-icon">
+            💗
+        </div>
+
+        <div class="person-info">
+
+            <h2>{{ name }}</h2>
+
+            <p>
+                {{ relationship }}
+                {% if tone %}
+                    &nbsp; | &nbsp; {{ tone }} Wish
+                {% endif %}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- GENERATED WISHES -->
+
+    <div class="section-heading">
+
+        <h2>💌 Your Generated Wishes</h2>
+
+        <p>Select a wish and copy it to use on your chosen platform.</p>
+
+    </div>
+
+
+    <div class="wish-grid">
+
+        {% if wishes %}
+
+            {% for platform, wish in wishes.items() %}
+
+                <div class="wish-card">
+
+                    <div class="platform-heading">
+
+                        <h3>
+                            {% if platform == "Instagram" %}
+                                📸 Instagram
+                            {% elif platform == "WhatsApp" %}
+                                💬 WhatsApp
+                            {% elif platform == "Facebook" %}
+                                🌐 Facebook
+                            {% elif platform == "LinkedIn" %}
+                                💼 LinkedIn
+                            {% else %}
+                                🎉 {{ platform }}
+                            {% endif %}
+                        </h3>
+
+                        <span class="platform-badge">
+                            AI GENERATED
+                        </span>
+
+                    </div>
+
+
+                    <div class="wish-text"
+                         id="wish-{{ loop.index }}">{{ wish }}</div>
+
+
+                    <button type="button"
+                            class="copy-button"
+                            onclick="copyWish('wish-{{ loop.index }}', this)">
+
+                        📋 Copy Wish
+
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+
+                <h3>🎁 No wishes available yet</h3>
+
+                <p>
+                    Please return to the Wish Generator and try again.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="action-section">
+
+        <a href="{{ url_for('wish_generator') }}"
+           class="action-button generate-again">
+
+            ✨ Generate Another Wish
+
+        </a>
+
+        <a href="{{ url_for('home') }}"
+           class="action-button go-dashboard">
+
+            ⌂ Back to Dashboard
+
+        </a>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        Made with 💜 by Birthday Automation
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function goBack() {
+
+        if (window.history.length > 1) {
+
+            window.history.back();
+
+        } else {
+
+            window.location.href = "{{ url_for('wish_generator') }}";
+
+        }
+
+    }
+
+
+    function copyWish(elementId, button) {
+
+        const wishElement = document.getElementById(elementId);
+
+        const text = wishElement.innerText;
+
+        function showCopied() {
+
+            button.innerText = "✓ Copied Successfully!";
+
+            setTimeout(function() {
+
+                button.innerText = "📋 Copy Wish";
+
+            }, 2000);
+
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            navigator.clipboard.writeText(text)
+                .then(showCopied)
+                .catch(function() {
+                    fallbackCopy(text, showCopied);
+                });
+
+        } else {
+
+            fallbackCopy(text, showCopied);
+
+        }
+
+    }
+
+
+    function fallbackCopy(text, callback) {
+
+        const textarea = document.createElement("textarea");
+
+        textarea.value = text;
+
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+
+        document.body.appendChild(textarea);
+
+        textarea.select();
+
+        try {
+
+            document.execCommand("copy");
+
+            callback();
+
+        } catch (error) {
+
+            alert("Unable to copy. Please select and copy the wish manually.");
+
+        }
+
+        document.body.removeChild(textarea);
+
+    }
+
+</script>
+
+</body>
+</html>
