@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Automation Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+
+    <style>
+        .hidden {
+            display: none !important;
+        }
+
+        .poster-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .saved-poster-card {
+            background: #fff;
+            border: 1px solid #eee7fa;
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 5px 20px rgba(70, 40, 110, .07);
+            overflow: hidden;
+        }
+
+        .saved-poster-image {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background: #f6f2fc;
+            border-radius: 12px;
+        }
+
+        .saved-poster-card h3 {
+            margin: 14px 0 5px;
+            color: #442d70;
+        }
+
+        .saved-poster-card small {
+            color: #888;
+        }
+
+        .saved-poster-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 14px;
+        }
+
+        .saved-poster-actions a,
+        .saved-poster-actions button {
+            border: none;
+            border-radius: 9px;
+            padding: 10px 13px;
+            font-size: 13px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .poster-view-btn {
+            background: #eee6ff;
+            color: #623bb0;
+        }
+
+        .poster-download-btn {
+            background: #e4f6eb;
+            color: #267747;
+        }
+
+        .poster-delete-btn {
+            background: #ffe8ec;
+            color: #c03954;
+        }
+
+        /* EDIT POSTER BUTTON */
+
+        .poster-edit-btn {
+            display: inline-block;
+            background: #e8e1ff;
+            color: #5635a5;
+            font-weight: 600;
+        }
+
+        .poster-edit-btn:hover {
+            background: #d9ccff;
+        }
+
+        .poster-back-btn {
+            background: #6f4ab8;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 11px 18px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .poster-back-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+
+        .poster-preview-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 15, 40, .88);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .poster-preview-overlay.show {
+            display: flex;
+        }
+
+        .poster-preview-box {
+            background: white;
+            padding: 18px;
+            border-radius: 18px;
+            max-width: 600px;
+            max-height: 90vh;
+            text-align: center;
+            overflow: auto;
+        }
+
+        .poster-preview-box img {
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+        }
+
+        .poster-preview-box button {
+            margin-top: 12px;
+            padding: 10px 20px;
+            border: none;
+            background: #7048b7;
+            color: white;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">🎂</div>
+
+            <div>
+                <h2>BirthdayAI</h2>
+                <span>Smart Celebration</span>
+            </div>
+        </div>
+
+        <div class="menu-title">MENU</div>
+
+        <nav class="navigation">
+
+
+            <a href="{{ url_for('home') }}" class="nav-item active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('wish_generator') }}" class="nav-item">
+                <span>✨</span> AI Wish Generator
+            </a>
+
+            <a href="{{ url_for('sharing.birthday_sharing') }}" class="nav-item">
+                <span>📲</span> Birthday Sharing
+            </a>
+
+            <a href="#saved-section" class="nav-item"
+               onclick="showSavedBirthdays()">
+                <span>🎁</span> Saved Birthdays
+            </a>
+
+            <a href="#saved-posters-section" class="nav-item"
+               onclick="showSavedPosters()">
+                <span>🎨</span> Saved Posters
+            </a>
+
+            <a href="#notifications-section" class="nav-item">
+                <span>🔔</span> Notifications
+            </a>
+
+            <a href="#explore-section" class="nav-item">
+                <span>🚀</span> Explore Features
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-card">
+                <div class="sidebar-card-icon">💜</div>
+
+                <h3>Make Every Birthday Special</h3>
+
+                <p>Create personalized wishes and beautiful birthday posters.</p>
+
+                <a href="{{ url_for('wish_generator') }}">
+                    Get Started →
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                BirthdayAI © 2026
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <a href="#notifications-section"
+                   class="notification-icon">
+                    🔔
+
+                    {% if notifications %}
+                    <span class="notification-count">
+                        {{ notifications|length }}
+                    </span>
+                    {% endif %}
+                </a>
+
+                <div class="profile">
+                    <div class="profile-avatar">🎀</div>
+
+                    <div>
+                        <strong>Birthday Manager</strong>
+                        <small>Personal Workspace</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FLASH MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+
+            {% if messages %}
+
+                <div class="flash-container">
+
+                    {% for message in messages %}
+
+                        <div class="flash-message">
+                            {{ message }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    ✨ YOUR PERSONAL CELEBRATION ASSISTANT
+                </span>
+
+                <h1>
+                    Make Every Birthday
+                    <span>Unforgettable!</span>
+                </h1>
+
+                <p>
+                    Organize birthdays, generate heartfelt wishes
+                    and create beautiful birthday posters with AI.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#add-section" class="primary-button">
+                        + Add Birthday
+                    </a>
+
+                    <a href="{{ url_for('wish_generator') }}"
+                       class="hero-secondary-button">
+                        ✨ Generate AI Wish
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-decoration">
+                <div class="hero-circle">🎂</div>
+                <span class="floating one">🎈</span>
+                <span class="floating two">🎁</span>
+                <span class="floating three">✨</span>
+                <span class="floating four">🎉</span>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">🎂</div>
+
+                <div>
+                    <p>Total Birthdays</p>
+                    <h2>{{ birthdays|length }}</h2>
+                    <small>Saved people</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pink">🔔</div>
+
+                <div>
+                    <p>Active Notifications</p>
+                    <h2>{{ notifications|length }}</h2>
+                    <small>Birthday reminders</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">✨</div>
+
+                <div>
+                    <p>AI Wish Generator</p>
+                    <h2>AI</h2>
+                    <small>Personalized wishes</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">🎨</div>
+
+                <div>
+                    <p>Saved Posters</p>
+                    <h2>{{ saved_posters|length }}</h2>
+                    <small>Created birthday posters</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ADD BIRTHDAY -->
+
+        <section class="content-card" id="add-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">GET STARTED</span>
+                    <h2>🎁 Add a Birthday</h2>
+
+                    <p>
+                        Save important birthdays and never miss
+                        a special occasion.
+                    </p>
+                </div>
+
+                <div class="heading-decoration">💝</div>
+
+            </div>
+
+            <form action="{{ url_for('add_birthday') }}"
+                  method="POST"
+                  enctype="multipart/form-data"
+                  class="birthday-form">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label>Person's Name</label>
+
+                        <input type="text"
+                               name="name"
+                               placeholder="Enter person's name"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Birthday Date</label>
+
+                        <input type="date"
+                               name="birthday"
+                               required>
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label>Upload Photograph (Optional)</label>
+
+                        <input type="file"
+                               name="photo"
+                               accept=".jpg,.jpeg,.png,.webp">
+
+                        <small>
+                            Supported formats: JPG, JPEG, PNG and WEBP.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    💜 Save Birthday
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- SAVED BIRTHDAYS -->
+
+        <section class="content-card" id="saved-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">YOUR COLLECTION</span>
+                    <h2>🎂 Saved Birthdays</h2>
+
+                    <p>
+                        View and manage all your saved birthday records.
+                    </p>
+                </div>
+
+                <button class="outline-button"
+                        type="button"
+                        onclick="toggleSavedBirthdays()"
+                        id="savedToggle">
+                    👁 View Saved Birthdays
+                </button>
+
+            </div>
+
+
+            <div id="savedBirthdaysContainer"
+                 class="saved-container hidden">
+
+                {% if birthdays %}
+
+                    <div class="birthday-grid">
+
+                        {% for person in birthdays %}
+
+                            <div class="birthday-card">
+
+                                <div class="birthday-photo">
+
+                                    {% if person['photo'] %}
+
+                                        <img
+                                            src="{{ url_for('photo_file', filename=person['photo']) }}"
+                                            alt="{{ person['name'] }}">
+
+                                    {% else %}
+
+                                        <div class="no-photo">🎂</div>
+
+                                    {% endif %}
+
+                                </div>
+
+                                <div class="birthday-details">
+
+                                    <h3>{{ person['name'] }}</h3>
+
+                                    <p>
+                                        🎉 {{ person['birthday'] }}
+                                    </p>
+
+                                    <div class="birthday-actions">
+
+                                        {% if person['photo'] %}
+
+                                            <a href="{{ url_for('show_photo', filename=person['photo']) }}"
+                                               class="action-button view-button">
+                                                🖼 View Photo
+                                            </a>
+
+                                        {% endif %}
+
+                                        <a href="{{ url_for('edit_birthday', id=person['id']) }}"
+                                           class="action-button edit-button">
+                                            ✏️ Edit
+                                        </a>
+
+                                        <a href="{{ url_for('generate_poster', person_id=person['id']) }}"
+                                           class="action-button poster-button">
+                                            🎨 Generate Poster
+                                        </a>
+
+                                        <form action="{{ url_for('delete_birthday', id=person['id']) }}"
+                                              method="POST"
+                                              onsubmit="return confirm('Delete this birthday record?');">
+
+                                            <button type="submit"
+                                                    class="action-button delete-button">
+                                                🗑 Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+                        <div>🎈</div>
+                        <h3>No Birthdays Saved Yet</h3>
+                        <p>Add your first birthday to get started!</p>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- SAVED POSTERS -->
+
+        <section class="content-card"
+                 id="saved-posters-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">YOUR CREATIONS</span>
+
+                    <h2>🎨 Saved Birthday Posters</h2>
+
+                    <p>
+                        View, edit, download and manage all your saved birthday posters.
+                    </p>
+                </div>
+
+                <button class="outline-button"
+                        type="button"
+                        id="postersToggle"
+                        onclick="toggleSavedPosters()">
+                    👁 View Saved Posters
+                </button>
+
+            </div>
+
+
+            <div id="savedPostersContainer"
+                 class="saved-container hidden">
+
+                {% if saved_posters %}
+
+                    <div class="poster-grid">
+
+                        {% for poster in saved_posters %}
+
+                            <div class="saved-poster-card">
+
+                                <img
+                                    src="{{ url_for('static', filename=poster['poster_path']) }}"
+                                    class="saved-poster-image"
+                                    alt="Birthday poster for {{ poster['person_name'] }}">
+
+                                <h3>
+                                    🎂 {{ poster['person_name'] }}
+                                </h3>
+
+                                <small>
+                                    Saved: {{ poster['created_at'] }}
+                                </small>
+
+                                <div class="saved-poster-actions">
+
+                                    <!-- EDIT POSTER -->
+
+                                    <a
+                                        href="{{ url_for('edit_poster', person_id=poster['person_id'], poster=poster['poster_path']) }}"
+                                        class="poster-edit-btn">
+                                        ✏️ Edit Poster
+                                    </a>
+
+
+                                    <!-- VIEW POSTER -->
+
+                                    <button
+                                        type="button"
+                                        class="poster-view-btn"
+                                        onclick="openPosterPreview(this)"
+                                        data-image="{{ url_for('static', filename=poster['poster_path']) }}">
+                                        👁 View
+                                    </button>
+
+
+                                    <!-- DOWNLOAD POSTER -->
+
+                                    <a
+                                        href="{{ url_for('static', filename=poster['poster_path']) }}"
+                                        download
+                                        class="poster-download-btn">
+                                        ⬇ Download
+                                    </a>
+
+
+                                    <!-- DELETE POSTER -->
+
+                                    <form
+                                        action="{{ url_for('delete_saved_poster', poster_id=poster['id']) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Are you sure you want to delete this poster?');">
+
+                                        <button
+                                            type="submit"
+                                            class="poster-delete-btn">
+                                            🗑 Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div>🎨</div>
+
+                        <h3>No Saved Posters Yet</h3>
+
+                        <p>
+                            Generate a birthday poster from Saved Birthdays.
+                            Your posters will appear here automatically.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+
+                <div class="poster-back-row">
+
+                    <button type="button"
+                            class="poster-back-btn"
+                            onclick="backToDashboard()">
+                        ← Back to Dashboard
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- POSTER PREVIEW -->
+
+        <div class="poster-preview-overlay"
+             id="posterPreview">
+
+            <div class="poster-preview-box">
+
+                <img src=""
+                     id="posterPreviewImage"
+                     alt="Birthday Poster Preview">
+
+                <br>
+
+                <button type="button"
+                        onclick="closePosterPreview()">
+                    ← Back to Saved Posters
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- NOTIFICATIONS -->
+
+        <section class="content-card"
+                 id="notifications-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">STAY UPDATED</span>
+
+                    <h2>🔔 Birthday Notifications</h2>
+
+                    <p>
+                        Important birthday reminders for your saved people.
+                    </p>
+                </div>
+
+            </div>
+
+
+            {% if notifications %}
+
+                <div class="notification-list">
+
+                    {% for notification in notifications %}
+
+                        <div class="notification-card">
+
+                            <div class="notification-symbol">🎉</div>
+
+                            <div class="notification-content">
+
+                                <p>{{ notification['message'] }}</p>
+
+                                <small>Birthday Reminder</small>
+
+                            </div>
+
+                            <form
+                                action="{{ url_for('delete_reminder', notification_id=notification['id']) }}"
+                                method="POST">
+
+                                <button type="submit"
+                                        class="remove-button">
+                                    Remove Reminder
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state compact">
+
+                    <div>🌸</div>
+
+                    <h3>You're All Caught Up!</h3>
+
+                    <p>No birthday notifications right now.</p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- EXPLORE FEATURES -->
+
+        <section class="explore-section"
+                 id="explore-section">
+
+            <div class="explore-heading">
+
+                <span class="section-label">DISCOVER MORE</span>
+
+                <h2>🚀 Explore Features</h2>
+
+                <p>
+                    Discover tools that make birthday celebrations
+                    easier and more creative.
+                </p>
+
+            </div>
+
+
+            <div class="feature-grid">
+
+                <a href="{{ url_for('wish_generator') }}"
+                   class="feature-card">
+
+                    <div class="feature-icon purple">✨</div>
+
+                    <h3>AI Wish Generator</h3>
+
+                    <p>
+                        Generate personalized birthday wishes
+                        for any person and relationship.
+                    </p>
+
+                    <span>Explore Feature →</span>
+
+                </a>
+
+
+                <a href="{{ url_for('sharing.birthday_sharing') }}"
+                   class="feature-card">
+
+                    <div class="feature-icon purple">📲</div>
+
+                    <h3>Birthday Sharing & Messaging</h3>
+
+                    <p>
+                        Prepare AI birthday captions and messages
+                        for WhatsApp, Instagram, Facebook and LinkedIn.
+                    </p>
+
+                    <span>Explore Feature →</span>
+
+                </a>
+
+
+                <a href="#saved-section"
+                   onclick="showSavedBirthdays()"
+                   class="feature-card">
+
+                    <div class="feature-icon pink">🎂</div>
+
+                    <h3>Birthday Manager</h3>
+
+                    <p>
+                        View, edit and organize your saved
+                        birthday records.
+                    </p>
+
+                    <span>Explore Feature →</span>
+
+                </a>
+
+
+                <a href="#saved-posters-section"
+                   onclick="showSavedPosters()"
+                   class="feature-card">
+
+                    <div class="feature-icon green">🎨</div>
+
+                    <h3>Saved Posters</h3>
+
+                    <p>
+                        View and download your previously
+                        generated birthday posters.
+                    </p>
+
+                    <span>Explore Feature →</span>
+
+                </a>
+
+
+                <a href="#notifications-section"
+                   class="feature-card">
+
+                    <div class="feature-icon orange">🔔</div>
+
+                    <h3>Smart Reminders</h3>
+
+                    <p>
+                        Get notifications for upcoming birthdays.
+                    </p>
+
+                    <span>Explore Feature →</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <p>Made with 💜 using BirthdayAI</p>
+
+            <span>Smart Birthday Automation</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+// --------------------------------------------------
+// SAVED BIRTHDAYS
+// --------------------------------------------------
+
+function toggleSavedBirthdays() {
+
+    const container = document.getElementById(
+        "savedBirthdaysContainer"
+    );
+
+    const button = document.getElementById(
+        "savedToggle"
+    );
+
+    container.classList.toggle("hidden");
+
+    button.innerHTML = container.classList.contains("hidden")
+        ? "👁 View Saved Birthdays"
+        : "🙈 Hide Saved Birthdays";
+
+}
+
+
+function showSavedBirthdays() {
+
+    const container = document.getElementById(
+        "savedBirthdaysContainer"
+    );
+
+    const button = document.getElementById(
+        "savedToggle"
+    );
+
+    container.classList.remove("hidden");
+
+    button.innerHTML = "🙈 Hide Saved Birthdays";
+
+}
+
+
+// --------------------------------------------------
+// SAVED POSTERS
+// --------------------------------------------------
+
+function toggleSavedPosters() {
+
+    const container = document.getElementById(
+        "savedPostersContainer"
+    );
+
+    const button = document.getElementById(
+        "postersToggle"
+    );
+
+    container.classList.toggle("hidden");
+
+    button.innerHTML = container.classList.contains("hidden")
+        ? "👁 View Saved Posters"
+        : "🙈 Hide Saved Posters";
+
+}
+
+
+function showSavedPosters() {
+
+    const container = document.getElementById(
+        "savedPostersContainer"
+    );
+
+    const button = document.getElementById(
+        "postersToggle"
+    );
+
+    container.classList.remove("hidden");
+
+    button.innerHTML = "🙈 Hide Saved Posters";
+
+}
+
+
+// --------------------------------------------------
+// BACK TO DASHBOARD
+// --------------------------------------------------
+
+function backToDashboard() {
+
+    document.getElementById(
+        "savedPostersContainer"
+    ).classList.add("hidden");
+
+    document.getElementById(
+        "postersToggle"
+    ).innerHTML = "👁 View Saved Posters";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+// --------------------------------------------------
+// POSTER PREVIEW
+// --------------------------------------------------
+
+function openPosterPreview(button) {
+
+    const image = button.getAttribute("data-image");
+
+    document.getElementById(
+        "posterPreviewImage"
+    ).src = image;
+
+    document.getElementById(
+        "posterPreview"
+    ).classList.add("show");
+
+}
+
+
+function closePosterPreview() {
+
+    document.getElementById(
+        "posterPreview"
+    ).classList.remove("show");
+
+    document.getElementById(
+        "posterPreviewImage"
+    ).src = "";
+
+}
+
+
+document.getElementById("posterPreview").addEventListener(
+    "click",
+    function(event) {
+
+        if (event.target === this) {
+            closePosterPreview();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

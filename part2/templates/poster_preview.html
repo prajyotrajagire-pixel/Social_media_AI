@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Birthday Poster Preview</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(
+                135deg,
+                #eee3ff,
+                #ffe5f0
+            );
+            padding: 25px;
+            color: #39234f;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            text-decoration: none;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .back-button {
+            background: white;
+            color: #7041a0;
+        }
+
+        .dashboard-button {
+            background: #7041a0;
+            color: white;
+        }
+
+        .edit-button {
+            background: linear-gradient(
+                135deg,
+                #8050bd,
+                #c85caa
+            );
+            color: white;
+        }
+
+        .download-button {
+            background: linear-gradient(
+                135deg,
+                #8d56ca,
+                #d65c9d
+            );
+            color: white;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 34px;
+            color: #7041a0;
+            margin-bottom: 10px;
+        }
+
+        .heading p {
+            color: #755d87;
+            font-size: 15px;
+        }
+
+        .poster-card {
+            background: white;
+            padding: 20px;
+            border-radius: 22px;
+            max-width: 650px;
+            margin: auto;
+            box-shadow: 0 12px 35px rgba(
+                80,
+                40,
+                110,
+                0.15
+            );
+        }
+
+        .poster-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 14px;
+        }
+
+        .actions {
+            margin-top: 22px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .information {
+            text-align: center;
+            margin-top: 25px;
+            color: #806b92;
+            font-size: 13px;
+        }
+
+        .flash-messages {
+            max-width: 650px;
+            margin: 0 auto 20px;
+        }
+
+        .flash {
+            padding: 13px;
+            background: #ffffff;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            color: #7041a0;
+            box-shadow: 0 4px 15px #0000000c;
+        }
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .navigation {
+                justify-content: center;
+            }
+
+            .button {
+                padding: 11px 14px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <!-- NAVIGATION -->
+
+    <div class="navigation">
+
+        <button
+            class="button back-button"
+            onclick="goBack()"
+        >
+            ← Back
+        </button>
+
+
+        <a
+            href="{{ url_for('home') }}"
+            class="button dashboard-button"
+        >
+            🏠 Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    <div class="flash-messages">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="flash">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+    </div>
+
+
+    <!-- HEADING -->
+
+    <div class="heading">
+
+        <h1>🎉 Your Birthday Poster Is Ready!</h1>
+
+        <p>
+            Your personalized birthday poster has been generated.
+            You can download it or customize it using the poster editor.
+        </p>
+
+    </div>
+
+
+    <!-- POSTER -->
+
+    <div class="poster-card">
+
+        <img
+            src="{{ url_for('static', filename=poster) }}"
+            alt="Generated Birthday Poster"
+            class="poster-image"
+        >
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="actions">
+
+
+            <a
+                href="{{ url_for('edit_poster', person_id=person_id) }}"
+                class="button edit-button"
+            >
+                🎨 Edit Poster
+            </a>
+
+
+            <a
+                href="{{ url_for('static', filename=poster) }}"
+                download="birthday_poster.png"
+                class="button download-button"
+            >
+                ⬇ Download Original
+            </a>
+
+
+            <a
+                href="{{ url_for('home') }}"
+                class="button back-button"
+            >
+                🏠 Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="information">
+
+        <p>
+            ✨ Customize your birthday poster with photographs,
+            text, emojis, rotation and background colours.
+        </p>
+
+        <p style="margin-top:8px;">
+            Your original birthday poster will remain unchanged.
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+    function goBack() {
+
+        if (window.history.length > 1) {
+
+            window.history.back();
+
+        } else {
+
+            window.location.href = "{{ url_for('home') }}";
+
+        }
+
+    }
+
+</script>
+
+
+</body>
+
+</html>
