@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SocialMediaAI - AI Content Generator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+            color: #1f2937;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+
+        label.title {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        #topic {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        #topic:focus {
+            border-color: #6366f1;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .platforms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .platform {
+            display: none;
+        }
+
+        .platform-label {
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #f9fafb;
+            transition: 0.2s;
+        }
+
+        .platform-label:hover {
+            border-color: #6366f1;
+        }
+
+        .platform:checked + .platform-label {
+            background: #6366f1;
+            color: white;
+            border-color: #6366f1;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 10px;
+            background: #111827;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .generate-btn:hover {
+            background: #374151;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .results-title {
+            margin: 30px 0 15px;
+        }
+
+        .content-box {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .content-box h3 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .content-box textarea {
+            width: 100%;
+            min-height: 180px;
+            padding: 15px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            resize: vertical;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+            background: #f9fafb;
+        }
+
+        .copy-btn {
+            margin-top: 12px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #111827;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .copy-btn:hover {
+            background: #374151;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #6b7280;
+            padding: 30px;
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 95%;
+                margin: 20px auto;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .platforms {
+                flex-direction: column;
+            }
+
+            .platform-label {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <h1>🤖 SocialMediaAI</h1>
+
+        <p>
+            AI-powered content creation for multiple social media platforms
+        </p>
+
+    </div>
+
+
+    <!-- INPUT CARD -->
+    <div class="card">
+
+        <h2>✨ Create Your Content</h2>
+
+        <label class="title">
+            What do you want to post about?
+        </label>
+
+        <input
+            type="text"
+            id="topic"
+            placeholder="Example: Promote our college technical fest"
+        >
+
+<!-- MEDIA UPLOAD -->
+<!-- ADD PHOTO OR VIDEO -->
+<h3>📷 Add Photo or Video</h3>
+
+<input
+    type="file"
+    id="media"
+    name="media"
+    accept="image/*,video/*"
+>
+
+<p style="color:#666; font-size:14px;">
+    Optional: Upload an image or video to use with your post.
+</p>
+
+<p style="color:#666; font-size:14px;">
+    Choose whether your uploaded media is intended for a post
+    or a story/status.
+</p>
+
+
+<!-- CONTENT TYPE -->
+<h3>📲 Content Type</h3>
+
+<label>
+    <input
+        type="radio"
+        name="content_type"
+        value="post"
+        checked
+    >
+    📝 Post
+</label>
+
+<label style="margin-left:20px;">
+    <input
+        type="radio"
+        name="content_type"
+        value="story"
+    >
+    🎥 Story / Status
+</label>
+<!-- SCHEDULE -->
+<h3>📅 Schedule</h3>
+
+<label>
+    <input
+        type="radio"
+        name="publishMode"
+        value="now"
+        checked
+    >
+    🚀 Publish Now
+</label>
+
+<label style="margin-left:20px;">
+    <input
+        type="radio"
+        name="publishMode"
+        value="schedule"
+    >
+    📅 Schedule for Later
+</label>
+
+<div id="scheduleOptions" style="display:none; margin-top:15px;">
+
+    <label>Date:</label>
+
+    <input
+        type="date"
+        id="scheduleDate"
+    >
+
+    <label style="margin-left:15px;">
+        Time:
+    </label>
+
+    <input
+        type="time"
+        id="scheduleTime"
+    >
+
+</div>
+
+<div id="mediaPreview"></div>
+   <a href="/connections">
+    <button type="button">
+        🔗 Connect Social Accounts
+    </button>
+</a>    
+<h3>Select Platforms</h3>
+
+        <div class="platforms">
+
+            <input
+                type="checkbox"
+                id="instagram"
+                value="Instagram"
+                class="platform"
+            >
+            <label for="instagram" class="platform-label">
+                📸 Instagram
+            </label>
+
+
+            <input
+                type="checkbox"
+                id="facebook"
+                value="Facebook"
+                class="platform"
+            >
+            <label for="facebook" class="platform-label">
+                📘 Facebook
+            </label>
+
+
+            <input
+                type="checkbox"
+                id="linkedin"
+                value="LinkedIn"
+                class="platform"
+            >
+            <label for="linkedin" class="platform-label">
+                💼 LinkedIn
+            </label>
+
+
+            <input
+                type="checkbox"
+                id="wordpress"
+                value="WordPress"
+                class="platform"
+            >
+            <label for="wordpress" class="platform-label">
+                🌐 WordPress
+            </label>
+
+
+            <input
+                type="checkbox"
+                id="whatsapp"
+                value="WhatsApp"
+                class="platform"
+            >
+            <label for="whatsapp" class="platform-label">
+                💬 WhatsApp
+            </label>
+
+        </div>
+
+
+        <button
+            class="generate-btn"
+            onclick="generateContent()"
+        >
+            🤖 Generate AI Content
+        </button>
+
+        <div id="message"></div>
+
+    </div>
+<div style="margin-top: 25px; text-align: center;">
+
+    <button
+        type="button"
+        id="publishNowBtn"
+        onclick="publishNow()"
+    >
+        🚀 Publish Now
+    </button>
+
+</div>
+
+    <!-- RESULTS -->
+    <h2 class="results-title">
+        📝 Generated Content
+    </h2>
+
+    <div id="generatedContent">
+
+        <div class="card empty-message">
+
+            Your generated content will appear here.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+// Show / hide schedule options
+document.querySelectorAll('input[name="publishMode"]').forEach(function(radio) {
+
+    radio.addEventListener("change", function() {
+
+        const scheduleOptions =
+            document.getElementById("scheduleOptions");
+
+        if (this.value === "schedule") {
+            scheduleOptions.style.display = "block";
+        } else {
+            scheduleOptions.style.display = "none";
+        }
+
+    });
+
+});
+async function generateContent() {
+const media =
+    document.getElementById("media").files[0];
+const contentType =
+    document.querySelector(
+        'input[name="content_type"]:checked'
+    ).value;
+    const publishMode =
+    document.querySelector(
+        'input[name="publishMode"]:checked'
+    ).value;
+
+const scheduleDate =
+    document.getElementById("scheduleDate").value;
+
+const scheduleTime =
+    document.getElementById("scheduleTime").value;
+    const topic =
+        document.getElementById("topic").value.trim();
+
+
+    const selectedPlatforms = [];
+
+    const checkboxes =
+        document.querySelectorAll(".platform");
+
+
+    checkboxes.forEach(function(checkbox) {
+
+        if (checkbox.checked) {
+
+            selectedPlatforms.push(
+                checkbox.value
+            );
+
+        }
+
+    });
+
+
+    // Check topic
+    if (topic === "") {
+
+        alert("Please enter a topic.");
+
+        return;
+
+    }
+
+
+    // Check platforms
+    if (selectedPlatforms.length === 0) {
+
+        alert("Please select at least one platform.");
+
+        return;
+
+    }
+
+
+    // Loading message
+    const message =
+        document.getElementById("message");
+
+    message.innerText =
+        "⏳ AI is generating your content...";
+
+
+    const button =
+        document.querySelector(".generate-btn");
+
+    button.disabled = true;
+
+    button.innerText =
+        "⏳ Generating...";
+
+
+    try {
+const formData = new FormData();
+formData.append("topic", topic);
+
+formData.append(
+    "platforms",
+    JSON.stringify(selectedPlatforms)
+);
+
+formData.append(
+    "content_type",
+    contentType
+);
+formData.append(
+    "publish_mode",
+    publishMode
+);
+
+formData.append(
+    "schedule_date",
+    scheduleDate
+);
+
+formData.append(
+    "schedule_time",
+    scheduleTime
+);
+
+if (media) {
+    formData.append("media", media);
+}
+
+const response = await fetch(
+    "/generate",
+    {
+        method: "POST",
+        body: formData
+    }
+);
+        
+            
+
+
+        const data =
+            await response.json();
+
+
+        if (data.error) {
+
+            alert(data.error);
+
+            return;
+
+        }
+
+
+        displayResults(data.content);
+
+
+        message.innerText =
+            "✅ Content generated successfully!";
+
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+        message.innerText =
+            "❌ Something went wrong. Please check the Flask terminal.";
+
+    }
+
+    finally {
+
+        button.disabled = false;
+
+        button.innerText =
+            "🤖 Generate AI Content";
+
+    }
+
+}
+
+
+function displayResults(content) {
+
+    const container =
+        document.getElementById(
+            "generatedContent"
+        );
+
+
+    container.innerHTML = "";
+
+
+    for (const platform in content) {
+
+        const box =
+            document.createElement("div");
+
+
+        box.className =
+            "content-box";
+
+
+        box.innerHTML = `
+
+            <h3>
+                ${getPlatformIcon(platform)}
+                ${platform}
+            </h3>
+
+            <textarea
+                readonly
+            >${content[platform]}</textarea>
+
+            <br>
+
+            <button
+                class="copy-btn"
+                onclick="copyContent(this)"
+            >
+                📋 Copy
+            </button>
+
+        `;
+
+
+        container.appendChild(box);
+
+    }
+
+}
+
+
+function getPlatformIcon(platform) {
+
+    const icons = {
+
+        "Instagram": "📸",
+
+        "Facebook": "📘",
+
+        "LinkedIn": "💼",
+
+        "WhatsApp": "💬",
+
+        "WordPress": "🌐"
+
+    };
+
+
+    return icons[platform] || "📱";
+
+}
+
+
+async function copyContent(button) {
+
+    const textarea =
+        button.previousElementSibling;
+
+
+    try {
+
+        await navigator.clipboard.writeText(
+            textarea.value
+        );
+
+
+        button.innerText =
+            "✅ Copied!";
+
+
+        setTimeout(function() {
+
+            button.innerText =
+                "📋 Copy";
+
+        }, 1500);
+
+    }
+
+    catch (error) {
+
+        alert("Unable to copy content.");
+
+    }
+
+}
+const publishMode =
+    document.querySelectorAll(
+        'input[name="publishMode"]'
+    );
+
+publishMode.forEach(function(radio) {
+
+    radio.addEventListener("change", function() {
+
+        const scheduleOptions =
+            document.getElementById("scheduleOptions");
+
+        if (this.value === "schedule") {
+
+            scheduleOptions.style.display = "block";
+
+        } else {
+
+            scheduleOptions.style.display = "none";
+
+        }
+
+    });
+
+});
+async function publishNow() {
+
+    const selectedPlatforms =
+        Array.from(
+            document.querySelectorAll(
+                'input[name="platform"]:checked'
+            )
+        ).map(function(checkbox) {
+            return checkbox.value;
+        });
+
+    if (selectedPlatforms.length === 0) {
+        alert("Please select at least one platform.");
+        return;
+    }
+
+    const contents = {};
+
+    selectedPlatforms.forEach(function(platform) {
+
+        const contentBox =
+            document.getElementById(
+                "content-" + platform.toLowerCase()
+            );
+
+        if (contentBox) {
+            contents[platform] = contentBox.value ||
+                                 contentBox.innerText ||
+                                 "";
+        }
+    });
+
+    const contentType =
+        document.querySelector(
+            'input[name="content_type"]:checked'
+        )?.value || "post";
+
+    try {
+
+        const response = await fetch("/publish", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                contents: contents,
+                platforms: selectedPlatforms,
+                content_type: contentType
+            })
+        });
+
+        const data = await response.json();
+
+        if (!data.success) {
+            alert(data.error || "Publishing failed.");
+            return;
+        }
+
+        let message = "Publishing results:\\n\\n";
+
+        for (const platform in data.results) {
+            message +=
+                platform + ": " +
+                data.results[platform].message +
+                "\\n";
+        }
+
+        alert(message);
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert("Something went wrong while publishing.");
+    }
+}
+</script>
+
+</body>
+</html>

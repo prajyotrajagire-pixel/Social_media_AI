@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">🤖 SocialMediaAI</div>
+
+        <a href="/" class="btn">Home</a>
+
+    </nav>
+
+
+    <section class="hero">
+
+        <h1>📊 Analytics Dashboard</h1>
+
+        <p>
+            Analyze your social media performance and engagement.
+        </p>
+
+    </section>
+
+
+    <section class="dashboard">
+
+        <div class="card">
+            <div class="icon">📝</div>
+            <h2>{{ total_posts }}</h2>
+            <p>Total Posts</p>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">❤️</div>
+            <h2>{{ total_likes }}</h2>
+            <p>Total Likes</p>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">💬</div>
+            <h2>{{ total_comments }}</h2>
+            <p>Total Comments</p>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">🔄</div>
+            <h2>{{ total_shares }}</h2>
+            <p>Total Shares</p>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">📈</div>
+            <h2>{{ engagement }}%</h2>
+            <p>Engagement Score</p>
+        </div>
+
+
+        <div class="card">
+            <div class="icon">🕐</div>
+            <h2>{{ best_time }}</h2>
+            <p>Recommended Posting Time</p>
+        </div>
+
+    </section>
+
+
+    <div class="generator-box">
+
+        <h2>📋 Scheduled Posts</h2>
+
+        {% if posts %}
+
+            {% for post in posts %}
+
+                <div class="card">
+
+                    <h3>{{ post[1] }}</h3>
+
+                    <p>
+                        📅 Scheduled:
+                        {{ post[2] }}
+                    </p>
+
+                    <p>
+    ❤️ {{ post[3] }}
+    &nbsp;&nbsp;
+    💬 {{ post[4] }}
+    &nbsp;&nbsp;
+    🔄 {{ post[5] }}
+</p>
+
+<hr>
+
+<h4>Update Engagement</h4>
+
+<input
+    type="number"
+    id="likes-{{ post[0] }}"
+    placeholder="Likes"
+    min="0">
+
+<input
+    type="number"
+    id="comments-{{ post[0] }}"
+    placeholder="Comments"
+    min="0">
+
+<input
+    type="number"
+    id="shares-{{ post[0] }}"
+    placeholder="Shares"
+    min="0">
+
+<br><br>
+
+<button
+    class="btn"
+    onclick="updateEngagement({{ post[0] }})">
+
+    Update Data
+
+</button>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No posts scheduled yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>

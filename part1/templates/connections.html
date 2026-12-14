@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Connect Accounts | SocialMediaAI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .platforms {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .icon {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #5b5ce2;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4546c8;
+        }
+
+        .note {
+            margin-top: 30px;
+            padding: 18px;
+            background: #fff8df;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #4b4cc4;
+            text-decoration: none;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <a class="back" href="/">← Back to Dashboard</a>
+
+        <h1>Connect Social Accounts 🔗</h1>
+
+        <p class="subtitle">
+            Manage the social media platforms for your
+            SocialMediaAI automation system.
+        </p>
+
+        <div class="platforms">
+
+            <!-- Instagram -->
+            <div class="card">
+
+                <div class="icon">📸</div>
+
+                <h2>Instagram</h2>
+
+                <p class="status" id="instagram-status">
+                    {{ "Connected" if accounts["Instagram"] else "Not Connected" }}
+                </p>
+
+                <button onclick="connectAccount('Instagram')">
+                    Connect Instagram
+                </button>
+
+            </div>
+
+
+            <!-- WhatsApp -->
+            <div class="card">
+
+                <div class="icon">💬</div>
+
+                <h2>WhatsApp</h2>
+
+                <p class="status" id="whatsapp-status">
+                    {{ "Connected" if accounts["WhatsApp"] else "Not Connected" }}
+                </p>
+
+                <button onclick="connectAccount('WhatsApp')">
+                    Connect WhatsApp
+                </button>
+
+            </div>
+
+
+            <!-- Facebook -->
+            <div class="card">
+
+                <div class="icon">📘</div>
+
+                <h2>Facebook</h2>
+
+                <p class="status" id="facebook-status">
+                    {{ "Connected" if accounts["Facebook"] else "Not Connected" }}
+                </p>
+
+                <button onclick="connectAccount('Facebook')">
+                    Connect Facebook
+                </button>
+
+            </div>
+
+
+            <!-- LinkedIn -->
+            <div class="card">
+
+                <div class="icon">💼</div>
+
+                <h2>LinkedIn</h2>
+
+                <p class="status" id="linkedin-status">
+                    {{ "Connected" if accounts["LinkedIn"] else "Not Connected" }}
+                </p>
+
+               <a href="{{ url_for('connect_linkedin') }}"
+   style="
+       display: block;
+       width: 100%;
+       padding: 12px;
+       border-radius: 8px;
+       background: #5b5ce2;
+       color: white;
+       text-align: center;
+       text-decoration: none;
+       font-size: 15px;
+       ">
+    Connect LinkedIn
+</a>
+
+            </div>
+
+
+            <!-- WordPress -->
+            <div class="card">
+
+                <div class="icon">📝</div>
+
+                <h2>WordPress</h2>
+
+                <p class="status" id="wordpress-status">
+                    {{ "Connected" if accounts["WordPress"] else "Not Connected" }}
+                </p>
+
+                <button onclick="connectAccount('WordPress')">
+                    Connect WordPress
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Information -->
+        <div class="note">
+
+            <strong>Important:</strong>
+
+            This is the initial account connection interface.
+            Actual account connections require official platform
+            authentication, API configuration and permissions.
+
+        LinkedIn account authentication is now available.
+Other platform integrations are being implemented.
+
+        </div>
+
+    </div>
+
+
+    <script>
+        function connectAccount(platform) {
+
+    if (platform === "Instagram") {
+        alert(
+            "Instagram is already authorized!\n\n" +
+            "Account: socia_lmedia145\n\n" +
+            "Publishing integration is the next step."
+        );
+    } else {
+        alert(
+            platform +
+            " account connection will be implemented later."
+        );
+    }
+}
+
+        
+
+    </script>
+
+</body>
+
+</html>

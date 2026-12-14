@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Post Scheduler</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🤖 SocialMediaAI</div>
+        <a href="/" class="btn">Home</a>
+    </nav>
+
+    <section class="hero">
+
+        <h1>📅 Post Scheduler</h1>
+
+        <p>
+            Create and schedule your social media posts
+            for a selected date and time.
+        </p>
+
+    </section>
+
+    <div class="generator-box">
+
+        <label>Post Content</label>
+
+        <textarea
+            id="post"
+            placeholder="Write your social media post here...">
+        </textarea>
+
+        <label>Select Date and Time</label>
+
+        <input
+            type="datetime-local"
+            id="schedule_time">
+
+        <br><br>
+
+        <button class="btn" onclick="schedulePost()">
+            📅 Schedule Post
+        </button>
+
+        <div id="message"></div>
+
+    </div>
+
+    <script>
+
+        async function schedulePost() {
+
+            const post = document.getElementById("post").value;
+            const scheduleTime =
+                document.getElementById("schedule_time").value;
+
+            if (post.trim() === "" || scheduleTime === "") {
+                alert("Please enter the post and select date/time.");
+                return;
+            }
+
+            const response = await fetch("/schedule", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    post: post,
+                    schedule_time: scheduleTime
+                })
+
+            });
+
+            const data = await response.json();
+
+            document.getElementById("message").innerText =
+                data.message;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
